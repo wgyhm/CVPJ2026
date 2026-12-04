@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "competition": "amia-public-challenge-2026",
+    "source": "https://www.kaggle.com/competitions/amia-public-challenge-2026/data",
+    "snapshot_date": "2026-12-03",
+    "hash_provenance": "Project-computed SHA-256 from verified local files; not an official checksum",
+    "archive_bytes": 6588897444,
+    "archive_sha256": "f36cc9f8afa824896fe5cf39366e82b0577868c1c1ec9a6513fd365e79864190",
+    "file_count": 15004,
+    "metadata": {
+      "train.csv": {
+        "sha256": "5b8f1a05c235c22fdda4b2edce1bd14ce12033f9c5901a6dce8d195f0ac8e521"
+      },
+      "test.csv": {
+        "sha256": "f4f63033f07cdc7bd44298d4f991f09f4a144024b6d87cc4a8cb4a4a2dd093d6"
+      },
+      "img_size.csv": {
+        "sha256": "aca43800aea86ca8bfee6dd546e645cee77bae6da9ae5ab968deb92eec2516de"
+      },
+      "sample_submission.csv": {
+        "sha256": "65e055dbc326ad017e98372904a2f94a24355a559bf5f7a1d43e36150640eb74"
+      }
+    }
+  },
+  "split_seed": 42,
+  "split_algorithm": "cvpj-capacity-constrained-iterative-multilabel-v1",
+  "splits": {
+    "train": {
+      "path": "data/splits/amia-public-challenge-2026/seed42/train_ids.csv",
+      "sha256": "9b09dafa0a19baa3bd4575e94fca365e2af8f841faf0cdb630ab21b63056a35c"
+    },
+    "val": {
+      "path": "data/splits/amia-public-challenge-2026/seed42/val_ids.csv",
+      "sha256": "6cb39379e47d243813adbcaf4636b3ebeee86b51f82b6bcc4f93654875204411"
+    },
+    "test": {
+      "path": "data/splits/amia-public-challenge-2026/seed42/test_ids.csv",
+      "sha256": "e8e235a2ca4b4c73612ec6893d6ce8dfa27be651fdf3f25720ed57d55ddc8e66"
+    }
+  },
+  "weights": {
+    "yolov8s": {
+      "path": "models/yolov8s.pt",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s.pt",
+      "sha256": "1f47a78bf100391c2a140b7ac73a1caae18c32779be7d310658112f7ac9aa78a"
+    },
+    "yolo26": {
+      "path": "models/yolo26/weights/yolo26s.pt",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+      "sha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b"
+    },
+    "rtdetr_l": {
+      "path": "models/rtdetr_l/weights/rtdetr-l.pt",
+      "url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/rtdetr-l.pt",
+      "sha256": "6de60b10d4bc566f00cda0f5b4d64afe4b66d48dc9695d2171effb7859d8e73f"
+    }
+  }
+}

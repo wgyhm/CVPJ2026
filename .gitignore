@@ -1,0 +1,34 @@
+# Local environments, tools, credentials and caches (at any depth).
+.venv*/
+.tools/
+.kaggle/
+.secrets/
+.cache/
+.config/
+.runtime/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+/swanlab_api_key.md
+/docs/feishu-task-source.json
+*.pem
+*.key
+
+# Rebuild data and outputs locally. Only source and reproducibility hashes ship.
+/data/
+prepared/
+weights/
+runs/
+logs/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.zip
+*.part
+*.pid
+.DS_Store
