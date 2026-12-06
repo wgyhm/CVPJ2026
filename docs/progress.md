@@ -41,4 +41,4 @@
 
 验证证据：`logs/source-publication-20261206/checks.json` 和 `checks.log`。本次未运行 GPU 训练、修改现有训练进程或上传 SwanLab 日志；历史多卡限制保持不变。
 
-本地提交沿用历史已配置的作者身份。当前机器缺少项目内 GitHub 凭据，认证检查及远端 fetch 因此失败，远端最新历史尚未核实，未推送。待在项目终端执行 `python3 -B scripts/github_auth.py login` 后，核实 `wgyhm` 身份、仓库写权限与远端历史，再正常推送；不强推。
+本地提交沿用历史已配置的作者身份。用户补齐项目内 GitHub 凭据后，已验证认证账号为 `wgyhm`，目标为私有仓库 `wgyhm/CVPJ2026`，账号具有写权限。fetch 确认远端 main 无额外提交，已正常推送源码提交 `37f5156`，未强推。README 的凭据配置方法随源码保存，真实凭据、checkpoint 和本地产物未进入 Git。推送回读证据保存在本地 `logs/source-publication-20261206/push-verification.json`。
