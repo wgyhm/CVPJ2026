@@ -32,3 +32,24 @@ logs/
 *.part
 *.pid
 .DS_Store
+
+# Temporary files and editor / test caches.
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.pytest_cache/
+.ruff_cache/
+
+# Local teaching materials and machine-specific historical plan.
+/docs/tutorials/
+/docs/eight-gpu-plan.md
+
+# Credential files are local even when copied outside their usual directory.
+kaggle.json
+access_token
+swanlab_api_key.md

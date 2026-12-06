@@ -1,6 +1,6 @@
 # 方案 1 · YOLOv8s
 
-当前三个模型已完成正式训练与提交；最终结果见 [项目进度](../../docs/progress.md)。下文的早期检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
+首轮 15 epochs 已完成训练与提交；新一轮默认 50 epochs，按固定 val 的比赛 VOC mAP 选择 best。结果与验证状态见 [项目进度](../../docs/progress.md)。下文历史检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
 
 从 Juan Vargas 的 AMIA 2026 单模型 notebook 起步。初始化读取 `models/yolov8s.pt`，由项目安装脚本下载并核对摘要；原服务器任务目录内另有指向同一份 COCO 权重的链接，该链接不随源码迁移。将检测头改为 14 个异常类，将 1024×1024 灰度 PNG 复制为三通道并缩放到 640×640。检测头在 P3、P4、P5 特征图上分别预测类别和框，步长为 8、16、32 像素。[2026 参赛 notebook](https://www.kaggle.com/code/juanvargs/amia-public-challenge-2026-yolov8s-v1) · [YOLOv8 模型结构](https://github.com/ultralytics/ultralytics/blob/v8.3.228/ultralytics/cfg/models/v8/yolov8.yaml)
 
@@ -12,17 +12,17 @@
 .venv-baseline/bin/python models/yolov8s/run.py check --forward
 ```
 
-完整 PNG 和 `seed42` 划分就绪后，按以下顺序准备标签并训练。项目按图像多标签分层，Juan 的 notebook 按正常与异常分层。`prepare` 在 `models/yolov8s/prepared/` 下生成本路线的标签与清单。训练默认最多 15 轮，batch 16，patience 5，FP32，`close_mosaic=0`。框架按内置验证指标保存 `best.pt`。[项目固定划分](../../docs/baseline.md)
+完整 PNG 和 `seed42` 划分就绪后，按以下顺序准备标签并训练。项目按图像多标签分层，Juan 的 notebook 按正常与异常分层。`prepare` 在 `models/yolov8s/prepared/` 下生成本路线的标签与清单。训练默认 50 轮，batch 16，patience 0，FP32，`close_mosaic=0`。每轮使用与测试导出相同的处理，在 val 上计算 15 类 VOC mAP（严格 IoU > 0.4），据此保存 `best.pt`。[项目固定划分](../../docs/baseline.md)
 
 ```bash
 .venv-baseline/bin/python models/yolov8s/run.py prepare
 .venv-baseline/bin/python models/yolov8s/run.py train
 ```
 
-首次训练的 checkpoint 位于 `models/yolov8s/runs/train_640/weights/best.pt`。重复训练时，将 `RUN_DIR` 改为训练命令实际打印的 checkpoint 所属运行目录。`val` 生成并评分验证 CSV，`score` 可独立复算，`predict` 按测试模板导出提交文件。
+首次 50 轮训练的 checkpoint 位于 `models/yolov8s/runs/train_640_e50/weights/best.pt`。重复训练时，将 `RUN_DIR` 改为训练命令实际打印的 checkpoint 所属运行目录。`val` 生成并评分验证 CSV，`score` 可独立复算，`predict` 按测试模板导出提交文件。
 
 ```bash
-RUN_DIR=models/yolov8s/runs/train_640
+RUN_DIR=models/yolov8s/runs/train_640_e50
 WEIGHTS="$RUN_DIR/weights/best.pt"
 .venv-baseline/bin/python models/yolov8s/run.py val --weights "$WEIGHTS" --output "$RUN_DIR/val_predictions.csv"
 .venv-baseline/bin/python models/yolov8s/run.py score "$RUN_DIR/val_predictions.csv"

@@ -2,7 +2,7 @@
 
 AMIA Public Challenge 2026 三个单模型基线：**YOLOv8s、YOLO26s、RT-DETR-L**。检测 14 类胸部异常；正常片按比赛格式导出类别 14。
 
-三个模型共用原始坐标转换、seed 42 固定划分和 VOC 2010 评分器。正式对照设置为 640 输入、batch 16、FP32、15 轮、`patience=0`。本地比赛口径使用严格的 `IoU > 0.4`，与框架 mAP50 / mAP50–95 分开记录。
+三个模型共用原始坐标转换、seed 42 固定划分和 VOC 2010 评分器。15 和 50 epochs 的历史训练已完成；从头训练默认 640 输入、batch 16、FP32、50 epochs、`patience=0`。每轮用固定 val 的 15 类 VOC 2010 mAP（严格 `IoU > 0.4`）选 `best.pt`，同步记录框架 mAP50 / mAP50–95。
 
 - [任务背景与要求](docs/task.md)
 - [Linux + NVIDIA 安装、数据准备与完整运行](docs/setup.md)
@@ -29,13 +29,13 @@ bash scripts/setup_linux.sh
 PY=.venv-baseline/bin/python
 "$PY" -B models/yolov8s/run.py check --forward
 "$PY" -B models/yolov8s/run.py prepare
-"$PY" -B models/yolov8s/run.py train --device 0 --imgsz 640 --batch 16 --epochs 15 --patience 0
+"$PY" -B models/yolov8s/run.py train --device 0 --imgsz 640 --batch 16 --epochs 50 --patience 0
 ```
 
 训练结束后，以终端打印的实际 best checkpoint 为准。首次默认路径如下：
 
 ```bash
-WEIGHTS=models/yolov8s/runs/train_640/weights/best.pt
+WEIGHTS=models/yolov8s/runs/train_640_e50/weights/best.pt
 "$PY" -B models/yolov8s/run.py val --weights "$WEIGHTS" --device 0 --batch 16
 "$PY" -B models/yolov8s/run.py predict --weights "$WEIGHTS" --device 0 --batch 16
 ```
@@ -48,6 +48,49 @@ WEIGHTS=models/yolov8s/runs/train_640/weights/best.pt
 | YOLO26s | [models/yolo26/run.py](models/yolo26/run.py) | 8.4.0，项目内独立 overlay |
 | RT-DETR-L | [models/rtdetr_l/run.py](models/rtdetr_l/run.py) | 8.3.228 |
 
+## Kaggle 与 SwanLab 配置
+
+以下从仓库根目录执行；只保存配置方法，真实 token / API key 不进入 Git。
+
+| 配置 | 本地位置或参数 | 用途 |
+|---|---|---|
+| Kaggle API token | `.kaggle/access_token`，文件只含 token | 下载比赛数据 |
+| Kaggle 旧版凭据 | `.kaggle/kaggle.json`，保留下载的 JSON 原格式 | 旧版 username/key 认证，作为替代方式 |
+| SwanLab API key | `swanlab_api_key.md`，文件只含 key，不加 Markdown 标题或代码围栏 | 可选训练曲线上传 |
+| SwanLab 空间和项目 | `--workspace <你的空间> --project <你的项目>` | 上传器默认 `wgyhm/CVPJ`，可显式覆盖 |
+| GPU 与运行参数 | `--device 0 --imgsz 640 --batch 16 --epochs 50` | 按目标机器选择 GPU；完整参数见模型入口 `--help` |
+
+先在 Kaggle 账号设置生成 API token，并加入比赛、接受规则。可在自己的 Bash 终端隐藏输入并保存到项目内（重新执行会替换该 token 文件）：
+
+```bash
+mkdir -p .kaggle
+chmod 700 .kaggle
+( umask 077
+  read -rsp 'Kaggle API token: ' cvpj_kaggle_token; printf '\n'
+  printf '%s\n' "$cvpj_kaggle_token" > .kaggle/access_token
+)
+chmod 600 .kaggle/access_token
+./scripts/kaggle.sh competitions files amia-public-challenge-2026
+```
+
+也可使用 `./scripts/kaggle.sh auth login` 浏览器登录，或设置 `KAGGLE_API_TOKEN` 环境变量。项目包装器将 Kaggle 配置留在 `.kaggle/`。无需同时配置多种认证方式；使用旧版 JSON 时将文件权限设为 600。
+
+SwanLab 为可选项；本地训练、验证与推理无需配置它。启用上传时先安装独立环境并保存 key（重新执行会替换该 key 文件）：
+
+```bash
+mkdir -p .cache/tmp .cache/pip
+python3 -m venv --copies .venv-swanlab
+TMPDIR="$PWD/.cache/tmp" PIP_CACHE_DIR="$PWD/.cache/pip" \
+  .venv-swanlab/bin/python -m pip install swanlab==0.10.6
+( umask 077
+  read -rsp 'SwanLab API key: ' cvpj_swanlab_key; printf '\n'
+  printf '%s\n' "$cvpj_swanlab_key" > swanlab_api_key.md
+)
+chmod 600 swanlab_api_key.md
+```
+
+上传器优先读取 `SWANLAB_API_KEY` 环境变量，否则读取上述文件；也支持 `--key-file` 指定项目内文件。训练时加 `--metrics-log` 记录指标，再单独运行上传器；完整启动命令见 [训练与日志同步](docs/setup.md#4-训练验证和导出)。`.env` 不会被入口自动加载。
+
 ## 仓库内容
 
 ```text
@@ -59,9 +102,11 @@ docs/            项目背景、安装、进度与协作说明
 AGENTS.md        项目工作边界
 ```
 
-GitHub 保存代码与文档。`data/`、权重、`prepared/`、`runs/`、`logs/`、虚拟环境、缓存和认证文件均被忽略。当前训练完成的 `best.pt` / `last.pt` 不随仓库迁移；使用历史训练成果推理需要另行取得对应权重。
+GitHub 保存代码与文档。`data/`、权重、`prepared/`、`runs/`、`logs/`、虚拟环境、缓存和认证文件均被忽略。训练生成的 `best.pt` / `last.pt` / `resume.pt` 不随仓库迁移；使用历史训练成果推理需要另行取得对应权重。
 
-`start.sh` 启动原服务器的 Codex，会调用本机兄弟目录中的入口；模型训练直接使用上述 Python 命令。参见 [本机启动说明](docs/launch.md)。
+可选的 `start.sh` 用于已有共享启动器的服务器，会调用同级 `codex/start.sh`；模型训练直接使用上述 Python 命令。参见 [本机启动说明](docs/launch.md)。
+
+多卡代码与恢复入口见 [DDP 说明](docs/ddp.md)。三模型真实数据多卡闭环尚未全部验证，默认使用单卡入口。教程、临时文件和本机八卡历史方案不随本次源码提交。
 
 ## 最小验证
 

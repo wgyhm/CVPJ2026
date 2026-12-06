@@ -21,6 +21,22 @@ def trainer_alive(pid):
         return False
 
 
+def read_run_config(journal, pid):
+    """Wait for the complete start record; cloud metadata comes from the trainer."""
+    while True:
+        if journal.is_file():
+            with journal.open(encoding="utf-8") as stream:
+                line = stream.readline()
+            if line.endswith("\n"):
+                event = json.loads(line)
+                if event["event"] != "start" or not event.get("config"):
+                    raise ValueError("Expected a training start event with actual run configuration")
+                return event["config"]
+        if not trainer_alive(pid):
+            raise RuntimeError("Training exited before creating its start record")
+        time.sleep(2)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=TASKS)
@@ -28,7 +44,8 @@ def main():
     parser.add_argument("--trainer-log", required=True, type=Path, help="Trainer stdout/stderr log to mirror")
     parser.add_argument("--pid", required=True, type=int, help="PID of the detached trainer")
     parser.add_argument("--run-id", required=True)
-    parser.add_argument("--workspace", required=True)
+    parser.add_argument("--workspace", default="wgyhm")
+    parser.add_argument("--project", default="CVPJ")
     parser.add_argument("--key-file", type=Path, default=ROOT / "swanlab_api_key.md")
     args = parser.parse_args()
     task = TASKS[args.model]
@@ -43,13 +60,24 @@ def main():
         local(path).mkdir(parents=True, exist_ok=True)
         os.environ[key] = str(path)
     os.environ["NETRC"] = str(ROOT / ".config/swanlab/.netrc")
-    os.environ["SWANLAB_API_KEY"] = local(args.key_file).read_text().strip()
+    api_key = os.environ.get("SWANLAB_API_KEY", "").strip()
+    if not api_key:
+        key_file = local(args.key_file)
+        if not key_file.is_file():
+            raise FileNotFoundError("Configure SWANLAB_API_KEY or project-local swanlab_api_key.md")
+        api_key = key_file.read_text().strip()
+    if not api_key:
+        raise ValueError("SwanLab API key is empty")
+    os.environ["SWANLAB_API_KEY"] = api_key
     bypass = ",".join(filter(None, (os.environ.get("NO_PROXY", ""), "swanlab.cn", ".swanlab.cn")))
     os.environ.update(NO_PROXY=bypass, no_proxy=bypass)
 
     import swanlab
 
-    name = f"{task.title} · 640 · seed42"
+    config = read_run_config(journal, args.pid)
+    name = f"{task.title} · {config['imgsz']} · e{config['epochs']} · seed{config['seed']}"
+    if config.get("bounded_validation_segment"):
+        name += f" · check {config['planned_segment_epochs']} epoch(s)"
     settings = swanlab.Settings(terminal={"proxy_type": "stdout"}, probe={
         "hardware": False, "runtime": False, "requirements": False, "conda": False,
         "git": False, "swanlab": False, "monitor": False, "monitor_disk_dir": str(ROOT),
@@ -60,22 +88,17 @@ def main():
         raise ValueError("This journal is already associated with another SwanLab run")
     processed = saved.get("events_logged", 0)
     console_bytes = saved.get("console_bytes", 0)
-    while not journal.exists() and trainer_alive(args.pid):
-        time.sleep(2)
-    if not journal.exists():
-        raise RuntimeError("Training exited before creating its metrics journal")
     run = swanlab.init(
-        workspace=args.workspace, project="CVPJ", name=name, id=args.run_id, resume="allow",
+        workspace=args.workspace, project=args.project, name=name, id=args.run_id, resume="allow",
         mode="online", on_online_error="raise", log_dir=str(logdir), settings=settings,
-        config={"model": task.title, "ultralytics": task.version, "seed": 42, "imgsz": 640,
-                "epochs": 15, "batch": 16, "patience": 0, "amp": False,
-                "train_images": 6858, "val_images": 1715},
+        config=config,
     )
     if run.mode not in ("online", "cloud"):
         raise RuntimeError(f"SwanLab run did not enter online mode: {run.mode}")
 
     def record(state, batch):
         data = {"state": state, "id": run.id, "url": run.url, "trainer_pid": args.pid,
+                "workspace": args.workspace, "project": args.project, "config": config,
                 "events_logged": processed, "console_bytes": console_bytes, "last_batch": batch,
                 "time": datetime.now(timezone.utc).isoformat()}
         tmp = status.with_suffix(".tmp")
@@ -123,6 +146,9 @@ def main():
             values = {k: v for k, v in event["metrics"].items() if math.isfinite(v)}
             if event["event"] in ("start", "batch"):
                 values.update({"progress/optimizer_steps": event["optimizer_steps"], "progress/batches": batch})
+                for key in ("segment_optimizer_steps", "segment_batches"):
+                    if key in event:
+                        values[f"progress/{key}"] = event[key]
             if event["event"] == "epoch":
                 values["epoch/index"] = event["epoch"]
             if values:

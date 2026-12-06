@@ -2,7 +2,7 @@
 
 首次迁移以 [Linux + NVIDIA 安装与数据重建](setup.md) 为入口。本页保留方案依据和历史 CPU 环境示例；文中标明“本地产物”的路径不包含在 GitHub 源码仓库中。
 
-**先用 YOLOv8s 建立验证基准，再用相同的图像和预算比较 YOLO26s 与 RT-DETR-L。** 三个任务各有入口和输出目录，共用原片坐标转换、正常片处理和 VOC 评分器。第一组默认设置为 COCO 初始化、640×640、最多 15 轮、batch 16、seed 42。[YOLOv8s 任务](../models/yolov8s/README.md) · [YOLO26s 任务](../models/yolo26/README.md) · [RT-DETR-L 任务](../models/rtdetr_l/README.md)
+**先用 YOLOv8s 建立验证基准，再用相同的图像和预算比较 YOLO26s 与 RT-DETR-L。** 三个任务各有入口和输出目录，共用原片坐标转换、正常片处理和 VOC 评分器。历史首轮使用 COCO 初始化、640×640、15 轮、batch 16、seed 42。新一轮默认 50 轮，按固定 val 的比赛 VOC mAP 选 best，步骤见 [运行说明](setup.md)。[YOLOv8s 任务](../models/yolov8s/README.md) · [YOLO26s 任务](../models/yolo26/README.md) · [RT-DETR-L 任务](../models/rtdetr_l/README.md)
 
 ## 三条可比较的路线
 

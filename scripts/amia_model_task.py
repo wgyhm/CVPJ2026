@@ -56,6 +56,8 @@ def configure_runtime(task):
         "XDG_CACHE_HOME": ROOT / ".cache", "MPLCONFIGDIR": ROOT / ".cache/matplotlib",
         "TORCH_HOME": ROOT / ".cache/torch", "CUDA_CACHE_PATH": ROOT / ".cache/cuda",
         "TRITON_CACHE_DIR": ROOT / ".cache/triton", "TORCHINDUCTOR_CACHE_DIR": ROOT / ".cache/inductor",
+        "TORCH_EXTENSIONS_DIR": ROOT / ".cache/torch_extensions",
+        "PYTORCH_KERNEL_CACHE_PATH": ROOT / ".cache/torch/kernels",
         "TMPDIR": ROOT / ".cache/tmp",
     }.items():
         folder = local(folder)

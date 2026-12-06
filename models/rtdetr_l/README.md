@@ -1,6 +1,6 @@
 # 方案 3 · RT-DETR-L 胸片病灶检测
 
-当前三个模型已完成正式训练与提交；最终结果见 [项目进度](../../docs/progress.md)。下文的早期检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
+首轮 15 epochs 已完成训练与提交；新一轮默认 50 epochs，按固定 val 的比赛 VOC mAP 选择 best。结果与验证状态见 [项目进度](../../docs/progress.md)。下文历史检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
 
 从 COCO 预训练的 `rtdetr-l.pt` 开始，使用 `ultralytics.RTDETR`，根据 AMIA 标注重建 14 类异常检测头。空标签胸片也参与训练。这个基线回答的问题是，在相同训练样本、分辨率和预算下，用对象查询检测病灶会怎样改变逐病种的召回和误报。[2026 参赛者 Jaro Drongowski 的 RT-DETR V3](https://www.kaggle.com/code/jarodrongowski/amia-public-challenge-2026-rt-detr) · [Ultralytics RT-DETR](https://docs.ultralytics.com/models/rtdetr/)
 
@@ -30,8 +30,8 @@ RTDETR_TASK=models/rtdetr_l/run.py
 
 ```bash
 "$RTDETR_PY" -B "$RTDETR_TASK" prepare
-"$RTDETR_PY" -B "$RTDETR_TASK" train --imgsz 640 --epochs 15 --batch 16 --patience 0
-RTDETR_WEIGHTS=models/rtdetr_l/runs/train_640/weights/best.pt
+"$RTDETR_PY" -B "$RTDETR_TASK" train --imgsz 640 --epochs 50 --batch 16 --patience 0
+RTDETR_WEIGHTS=models/rtdetr_l/runs/train_640_e50/weights/best.pt
 "$RTDETR_PY" -B "$RTDETR_TASK" val --weights "$RTDETR_WEIGHTS" --conf 0.017
 "$RTDETR_PY" -B "$RTDETR_TASK" predict --weights "$RTDETR_WEIGHTS" --conf 0.017
 ```

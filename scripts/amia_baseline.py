@@ -138,9 +138,16 @@ def main(task=LEGACY):
         cmd.add_argument("--batch", type=int, default=16 if name == "train" else 8)
         cmd.add_argument("--device", help="e.g. 0 or cpu (default: automatic)")
         if name == "train":
-            cmd.add_argument("--epochs", type=int, default=15)
-            cmd.add_argument("--patience", type=int, default=5, help="Early stopping patience, 0 to run every epoch")
+            cmd.add_argument("--epochs", type=int, default=50)
+            cmd.add_argument("--patience", type=int, default=0, help="Early stopping patience, 0 to run every epoch")
+            cmd.add_argument("--name", help="New run directory name (existing runs are never overwritten)")
+            cmd.add_argument("--selection-conf", type=float, default=0.017,
+                             help="Prediction confidence for per-epoch competition VOC validation")
             cmd.add_argument("--metrics-log", type=Path, help="Write batch and epoch metrics to a new local JSONL file")
+            cmd.add_argument("--continue-run", type=Path, help="Continue a completed stripped run from last.pt weights")
+            cmd.add_argument("--continue-journal", type=Path, help="Completed source run's metrics JSONL")
+            cmd.add_argument("--check-continuation", action="store_true",
+                             help="Verify the source and print continuation metadata without training")
         else:
             cmd.add_argument("--conf", type=float, default=0.017)
             cmd.add_argument("--output", type=Path)
@@ -161,7 +168,19 @@ def main(task=LEGACY):
         parser.error("patience must be nonnegative")
     if not 0 <= getattr(args, "conf", 0) <= 1:
         parser.error("conf must be between 0 and 1")
-    weights = local(args.weights)
+    if not 0 <= getattr(args, "selection_conf", 0.017) <= 1:
+        parser.error("selection-conf must be between 0 and 1")
+    if getattr(args, "name", None) and (Path(args.name).name != args.name or args.name in (".", "..")):
+        parser.error("name must be a single directory name")
+    if args.command == "train" and "," in (args.device or ""):
+        parser.error("Competition checkpoint selection uses one GPU per model; pass a single device")
+    continuation = None
+    if args.command == "train" and bool(args.continue_run) != bool(args.continue_journal):
+        parser.error("--continue-run and --continue-journal must be supplied together")
+    if args.command == "train" and args.check_continuation and not args.continue_run:
+        parser.error("--check-continuation requires --continue-run and --continue-journal")
+    weights = local(args.continue_run / "weights/last.pt" if args.command == "train" and args.continue_run
+                    else args.weights)
     if not weights.is_file():
         parser.error(f"Missing checkpoint: {weights}")
     if args.command == "train":
@@ -169,16 +188,33 @@ def main(task=LEGACY):
             check_images(split, data.ids[split])
         config = prepare(data, task.prepared)
         model = load_detector(weights, task)
+        from amia_checkpoint import competition_trainer
+
+        if args.continue_run:
+            from amia_continuation import Continuation
+            from amia_data import SPLITS
+
+            if tuple(model.names.values()) != NAMES:
+                raise ValueError("Continuation requires the trained 14-class AMIA head")
+            continuation = Continuation.load(args.continue_run, args.continue_journal, model.ckpt,
+                                             task, data, args, SPLITS)
+            if args.check_continuation:
+                print(json.dumps(continuation.metadata, indent=2))
+                return
+        trainer = competition_trainer(model.task_map["detect"]["trainer"], task, data, weights,
+                                      args.selection_conf, continuation)
         if args.metrics_log is not None:
             from amia_training_metrics import attach_metrics
 
-            attach_metrics(model, task, args.metrics_log)
-        run_name = f"yolov8s_{args.imgsz}" if task.legacy else f"train_{args.imgsz}"
-        model.train(data=str(config), imgsz=args.imgsz, batch=args.batch, epochs=args.epochs,
-                    patience=args.patience, device=args.device, workers=2, seed=42, deterministic=True,
-                    close_mosaic=0, cache=False, amp=False, plots=False,
-                    project=str(task.runs), name=run_name)
-        print(f"Checkpoint for val/predict: {model.trainer.best}")
+            attach_metrics(model, task, args.metrics_log, continuation)
+        run_name = args.name or (f"yolov8s_{args.imgsz}" if task.legacy else f"train_{args.imgsz}_e{args.epochs}")
+        train_options = dict(continuation.options) if continuation else {}
+        train_options.update(trainer=trainer, data=str(config), imgsz=args.imgsz, batch=args.batch, epochs=args.epochs,
+                             patience=args.patience, device=args.device, workers=2, seed=42, deterministic=True,
+                             close_mosaic=0, cache=False, amp=False, plots=False,
+                             project=str(task.runs), name=run_name)
+        model.train(**train_options)
+        print(f"Competition VOC best checkpoint for val/predict: {model.trainer.best}")
     else:
         split = "val" if args.command == "val" else "test"
         filename = "val_predictions.csv" if split == "val" else "submission.csv"

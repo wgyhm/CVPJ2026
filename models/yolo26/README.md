@@ -1,8 +1,8 @@
 # 方案 2 · AMIA 2026 胸片检测 YOLO26s
 
-当前三个模型已完成正式训练与提交；最终结果见 [项目进度](../../docs/progress.md)。下文的早期检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
+首轮 15 epochs 已完成训练与提交；新一轮默认 50 epochs，按固定 val 的比赛 VOC mAP 选择 best。结果与验证状态见 [项目进度](../../docs/progress.md)。下文历史检查记录按当时状态保留。首次迁移请先完成 [Linux GPU 安装](../../docs/setup.md)。
 
-用同一批胸片比较 YOLO26 和方案 1 的 YOLOv8s。两者都选 small，输入 640×640，固定 seed 42，训练上限 15 轮。用户所称的 YOLOv26 在 Ultralytics 中写作 **YOLO26**，本方案从 COCO 检测权重 `yolo26s.pt` 初始化，训练 AMIA 的 0–13 类。正常片用空标签训练，提交时没有保留框的图写入类别 14。[官方模型配置](https://github.com/ultralytics/ultralytics/blob/v8.4.0/ultralytics/cfg/models/26/yolo26.yaml) · [AMIA 比赛](https://www.kaggle.com/competitions/amia-public-challenge-2026/overview)
+用同一批胸片比较 YOLO26 和方案 1 的 YOLOv8s。两者都选 small，输入 640×640，固定 seed 42；首轮 15 轮，新一轮 50 轮。用户所称的 YOLOv26 在 Ultralytics 中写作 **YOLO26**，本方案从 COCO 检测权重 `yolo26s.pt` 初始化，训练 AMIA 的 0–13 类。正常片用空标签训练，提交时没有保留框的图写入类别 14。[官方模型配置](https://github.com/ultralytics/ultralytics/blob/v8.4.0/ultralytics/cfg/models/26/yolo26.yaml) · [AMIA 比赛](https://www.kaggle.com/competitions/amia-public-challenge-2026/overview)
 
 2026 参赛者 `stpeteishii` 的公开 notebook 用 `yolo26m.pt`、480 像素、200 轮训练，预测设 `conf=0.1`。源代码中训练和验证都指向同一训练目录。本项目按图像 ID 留出验证集，并与方案 1 对齐分辨率、训练预算和初始筛选阈值 `conf=0.017`。导出时用 `img_size.csv` 的原片宽高将 PNG 上的预测框还原到比赛坐标。[作者 notebook](https://www.kaggle.com/code/stpeteishii/amia-yolo26-train-and-predict) · [项目比较口径](../../docs/baseline.md)
 
@@ -16,7 +16,7 @@ ROUTE=models/yolo26
 "$PY" -B "$ROUTE/run.py" check --forward
 "$PY" -B "$ROUTE/run.py" prepare
 "$PY" -B "$ROUTE/run.py" train
-RUN_DIR="$ROUTE/runs/train_640"
+RUN_DIR="$ROUTE/runs/train_640_e50"
 CKPT="$RUN_DIR/weights/best.pt"
 "$PY" -B "$ROUTE/run.py" val --weights "$CKPT"
 "$PY" -B "$ROUTE/run.py" predict --weights "$CKPT"
