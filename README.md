@@ -1,5 +1,7 @@
 # CVPJ2026 · 胸部 X 光异常检测
 
+[E1200 最终模型与复现步骤](docs/E1200.md) · YOLO26l + P2 + ASFF，随机初始化，160 轮。
+
 AMIA Public Challenge 2026 三个单模型基线：**YOLOv8s、YOLO26s、RT-DETR-L**。检测 14 类胸部异常；正常片按比赛格式导出类别 14。
 
 三个模型共用原始坐标转换、seed 42 固定划分和 VOC 2010 评分器。15 和 50 epochs 的历史训练已完成；从头训练默认 640 输入、batch 16、FP32、50 epochs、`patience=0`。每轮用固定 val 的 15 类 VOC 2010 mAP（严格 `IoU > 0.4`）选 `best.pt`，同步记录框架 mAP50 / mAP50–95。

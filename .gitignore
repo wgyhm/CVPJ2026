@@ -57,3 +57,5 @@ temp/
 kaggle.json
 access_token
 swanlab_api_key.md
+
+/outputs/
