@@ -139,6 +139,8 @@ def main(task=LEGACY):
         cmd.add_argument("--device", help="e.g. 0 or cpu (default: automatic)")
         if name == "train":
             cmd.add_argument("--epochs", type=int, default=50)
+            cmd.add_argument("--workers", type=int, default=2,
+                             help="DataLoader workers; use 0 when long TMPDIR paths prevent Unix sockets")
             cmd.add_argument("--patience", type=int, default=0, help="Early stopping patience, 0 to run every epoch")
             cmd.add_argument("--name", help="New run directory name (existing runs are never overwritten)")
             cmd.add_argument("--selection-conf", type=float, default=0.017,
@@ -166,6 +168,8 @@ def main(task=LEGACY):
         parser.error("imgsz, batch and epochs must be positive")
     if getattr(args, "patience", 0) < 0:
         parser.error("patience must be nonnegative")
+    if getattr(args, "workers", 0) < 0:
+        parser.error("workers must be nonnegative")
     if not 0 <= getattr(args, "conf", 0) <= 1:
         parser.error("conf must be between 0 and 1")
     if not 0 <= getattr(args, "selection_conf", 0.017) <= 1:
@@ -210,7 +214,7 @@ def main(task=LEGACY):
         run_name = args.name or (f"yolov8s_{args.imgsz}" if task.legacy else f"train_{args.imgsz}_e{args.epochs}")
         train_options = dict(continuation.options) if continuation else {}
         train_options.update(trainer=trainer, data=str(config), imgsz=args.imgsz, batch=args.batch, epochs=args.epochs,
-                             patience=args.patience, device=args.device, workers=2, seed=42, deterministic=True,
+                             patience=args.patience, device=args.device, workers=args.workers, seed=42, deterministic=True,
                              close_mosaic=0, cache=False, amp=False, plots=False,
                              project=str(task.runs), name=run_name)
         model.train(**train_options)

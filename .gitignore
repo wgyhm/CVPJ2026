@@ -6,6 +6,7 @@
 .cache/
 .config/
 .runtime/
+.runtime-system/
 __pycache__/
 *.py[cod]
 .env
@@ -48,6 +49,9 @@ temp/
 # Local teaching materials and machine-specific historical plan.
 /docs/tutorials/
 /docs/eight-gpu-plan.md
+
+# Local experiment evidence and frozen runtime bundles.
+/experiments/
 
 # Credential files are local even when copied outside their usual directory.
 kaggle.json
