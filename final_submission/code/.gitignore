@@ -1,0 +1,14 @@
+/experiments/
+/outputs/
+/models/
+/data/
+/runs/
+*.csv
+*.jsonl
+*.log
+*.pt
+*.zip
+.cache/
+.config/
+.venv*/
+__pycache__/

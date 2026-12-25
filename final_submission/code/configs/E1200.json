@@ -1,0 +1,97 @@
+{
+  "campaign": "dasf-final",
+  "base": {
+    "epochs": 160,
+    "seed": 42,
+    "patience": 0,
+    "imgsz": 640,
+    "batch": 8,
+    "amp": false,
+    "nbs": 64,
+    "workers": 4,
+    "optimizer": "MuSGD",
+    "lr0": 0.005,
+    "momentum": 0.9,
+    "lrf": 0.02,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 0,
+    "warmup_bias_lr": 0.0,
+    "warmup_momentum": 0.8,
+    "cos_lr": false,
+    "mosaic": 1.0,
+    "close_mosaic": 0,
+    "fliplr": 0.0,
+    "hsv_h": 0.0,
+    "hsv_s": 0.0,
+    "hsv_v": 0,
+    "scale": 0.8,
+    "translate": 0.5,
+    "flipud": 0.0,
+    "degrees": 0.0,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "mixup": 0.2,
+    "copy_paste": 0.0,
+    "cutmix": 0.0,
+    "deterministic": true,
+    "cache": false,
+    "plots": false,
+    "pretrained": false
+  },
+  "experiments": {
+    "E1200": {}
+  },
+  "modules": {
+    "E1200": "asff"
+  },
+  "factors": {
+    "E1200": {
+      "source_flip": true,
+      "source_brightness": true,
+      "cumulative_crop": true,
+      "rule": "E5J",
+      "p2": true,
+      "s_backbone": false
+    }
+  },
+  "crop": {
+    "E1200": {
+      "area_threshold": 0.5,
+      "aspect_threshold": 20.0,
+      "min_width_height_final_px": 2.0,
+      "linear_weight": false
+    }
+  },
+  "schedule": {
+    "E1200": {
+      "flat_epochs": 100,
+      "total_epochs": 160,
+      "min_lr": 0.0001,
+      "warmup": 0
+    }
+  },
+  "architectures": {
+    "E1200": "configs/architectures/yolo26l.yaml"
+  },
+  "baseline": {
+    "E1200": {
+      "id": "E1201"
+    }
+  },
+  "initial_sha256": "84f9f978f9368f6ebb56db8adfd2e4c30533c99fa1f7617a4fc23aeb23bf5f8b",
+  "inference": {
+    "conf": 0.017,
+    "max_det": 300,
+    "sigma": 0.3,
+    "alpha": 0.75,
+    "lambda": 4
+  },
+  "data_sha256": {
+    "img_size.csv": "aca43800aea86ca8bfee6dd546e645cee77bae6da9ae5ab968deb92eec2516de",
+    "train.csv": "5b8f1a05c235c22fdda4b2edce1bd14ce12033f9c5901a6dce8d195f0ac8e521",
+    "sample_submission.csv": "65e055dbc326ad017e98372904a2f94a24355a559bf5f7a1d43e36150640eb74",
+    "train_ids.csv": "9b09dafa0a19baa3bd4575e94fca365e2af8f841faf0cdb630ab21b63056a35c",
+    "test_ids.csv": "e8e235a2ca4b4c73612ec6893d6ce8dfa27be651fdf3f25720ed57d55ddc8e66",
+    "val_ids.csv": "6cb39379e47d243813adbcaf4636b3ebeee86b51f82b6bcc4f93654875204411"
+  }
+}

@@ -1,6 +1,12 @@
 # CVPJ2026 · 胸部 X 光异常检测
 
-[E1200 最终模型与复现步骤](docs/E1200.md) · YOLO26l + P2 + ASFF，随机初始化，160 轮。
+## [Final submission · DASF-Net + RAC-Soft-NMS](final_submission/README.md)
+
+最终提交采用 E1200 第 116 轮的 EMA 权重。验证集 mAP15 为 **0.39958**，Kaggle Private 为 **0.497**。在 [final_submission/code](final_submission/code/README.md) 下运行训练、评测和预测入口。另见[权重记录](final_submission/checkpoints/links.md)和[结果与日志](final_submission/results/summary_metrics.md)。
+
+## 历史基线与实验代码
+
+[原始 E1200 批次](docs/E1200.md)记录了 Gaussian Soft-NMS 选轮和导出流程。最终提交在同一权重的原始候选上使用 RAC。
 
 AMIA Public Challenge 2026 三个单模型基线：**YOLOv8s、YOLO26s、RT-DETR-L**。检测 14 类胸部异常；正常片按比赛格式导出类别 14。
 
