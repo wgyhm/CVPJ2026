@@ -4,6 +4,8 @@
 
 最终提交采用 E1200 第 116 轮的 EMA 权重。验证集 mAP15 为 **0.39958**，Kaggle Private 为 **0.497**。在 [final_submission/code](final_submission/code/README.md) 下运行训练、评测和预测入口。另见[权重记录](final_submission/checkpoints/links.md)和[结果与日志](final_submission/results/summary_metrics.md)。
 
+[下载模型权重](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/DASF-Net-E1200-e116.pt) · [下载完整日志](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) · [SHA-256 校验清单](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/SHA256SUMS.txt)
+
 ## 历史基线与实验代码
 
 [原始 E1200 批次](docs/E1200.md)记录了 Gaussian Soft-NMS 选轮和导出流程。最终提交在同一权重的原始候选上使用 RAC。

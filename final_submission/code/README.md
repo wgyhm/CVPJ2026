@@ -37,7 +37,7 @@ python scripts/prepare.py
 
 ## 3. 复现最终提交
 
-按[权重记录](../checkpoints/links.md)取得可信的第 116 轮模型。可放在任意可读目录中，校验失败会在加载前退出。验证和预测可以单独运行，不需要训练目录、历史日志或其他模型。
+从私有仓库下载[第 116 轮模型](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/DASF-Net-E1200-e116.pt)，并核对[权重记录](../checkpoints/links.md)。可放在任意可读目录中，校验失败会在加载前退出。验证和预测可以单独运行，不需要训练目录、历史日志或其他模型。
 
 ```bash
 CKPT=/absolute/path/to/DASF-Net-E1200-e116.pt
@@ -70,7 +70,7 @@ python scripts/check_model.py
 
 第一条默认执行协议测试。第二条用两个带标注的样本检查增强、初值、128 输入下的梯度与更新、临时权重重载，以及 640 输入下的推理。第三条按 160 轮调度运行一轮，训练和验证各用 64 张图，调试权重仅用于检查流程。正式版和调试版分别初始化。
 
-如已有 E1200 原始候选，把 E1200_RAW 设为含 `val.raw.csv` 和 `test.raw.csv` 的目录。以下命令会核对两份完整 RAC 文件的 SHA-256 和验证分数，无需加载模型。输入须为未降分的原始候选。
+解压 [logs.zip](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) 后，把 E1200_RAW 设为含 `val.raw.csv` 和 `test.raw.csv` 的目录。以下命令会核对两份完整 RAC 文件的 SHA-256 和验证分数，无需加载模型。输入须为未降分的原始候选。
 
 ```bash
 export E1200_RAW=/absolute/path/to/raw/E1200

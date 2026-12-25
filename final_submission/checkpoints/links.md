@@ -4,9 +4,11 @@
 |---|---|
 | 模型 | DASF-Net，seed 42，第 116 轮，EMA |
 | 原文件 | `best_soft.pt` |
-| 建议归档文件名 | `DASF-Net-E1200-e116.pt` |
+| 下载 | [DASF-Net-E1200-e116.pt](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/DASF-Net-E1200-e116.pt)（54,276,097 字节） |
 | SHA-256 | `edad127b04d1662a0b853ca9ec1f19664e5dfaf45232812d1e09bfef300633e4` |
-| 获取状态 | 原始导出清单留有下方项目内路径。文件当前可读性与外部下载地址待核实。 |
+| 关联文件 | [完整日志](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) · [校验清单](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/SHA256SUMS.txt) |
+
+登录具备仓库读取权限的 GitHub 账号即可下载。下载权重、日志包和校验清单至同一目录后，运行 `sha256sum -c SHA256SUMS.txt`。
 
 启智 ILM2 的历史导出路径
 

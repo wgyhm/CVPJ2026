@@ -13,7 +13,8 @@
 
 - [SwanLab 训练记录](https://swanlab.cn/@wgyhm/CVPJ/runs/p2964dfaf3c45f1fb2a9b019/chart) 保存原训练曲线。历史同步核验覆盖 160 轮、2,080 个指标点，记录中缺失和错值均为 0。访问权限取决于项目设置。
 - [Kaggle 提交记录](https://www.kaggle.com/competitions/amia-public-challenge-2026/submissions) 需有相应参赛权限。Private 成绩来自原回执。
-- 项目内留有 160 轮曲线、同步核验记录、验证及测试原始候选、RAC 预测、权重元数据和回执。完整训练控制台及导出日志待单独核验。SwanLab 链接用于在线查阅。
+- [下载 logs.zip](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip)（5,878,531 字节） · [校验清单](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/SHA256SUMS.txt)。包内含 160 轮完整训练控制台、5,655 条结构化事件、逐轮验证记录、测试导出、RAC 原始候选和回执。解压后的 `README.md` 说明文件位置。工作流外层日志原本为空，实际训练与导出输出分别保存在 `E1200.console.log` 和 `test-E1200.log`。
+- 日志包 SHA-256 为 `4421c3ef831207d0fe00d5dcf9fdd00db0ffa8872f5f87c14c86809ac205bc05`。
 - 从已存的原始候选复算，验证 CSV 和测试 CSV 均与提交时的留存文件逐字节一致。该检查不涉及加载原模型。
 
 | RAC 文件 | SHA-256 |
