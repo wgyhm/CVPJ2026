@@ -1,0 +1,673 @@
+﻿设置,类别,等效短边 px,标注数,完整命中,该组命中,仅完整,仅该组
+DASF-Net,Aortic enlargement,"(4,8]",0,0,0,0,0
+DASF-Net,Aortic enlargement,"(8,16]",0,0,0,0,0
+DASF-Net,Aortic enlargement,"(16,32]",0,0,0,0,0
+DASF-Net,Aortic enlargement,>32,1086,993,993,0,0
+DASF-Net,Atelectasis,"(4,8]",0,0,0,0,0
+DASF-Net,Atelectasis,"(8,16]",0,0,0,0,0
+DASF-Net,Atelectasis,"(16,32]",1,0,0,0,0
+DASF-Net,Atelectasis,>32,53,18,18,0,0
+DASF-Net,Calcification,"(4,8]",2,0,0,0,0
+DASF-Net,Calcification,"(8,16]",34,14,14,0,0
+DASF-Net,Calcification,"(16,32]",54,27,27,0,0
+DASF-Net,Calcification,>32,103,52,52,0,0
+DASF-Net,Cardiomegaly,"(4,8]",0,0,0,0,0
+DASF-Net,Cardiomegaly,"(8,16]",0,0,0,0,0
+DASF-Net,Cardiomegaly,"(16,32]",1,1,1,0,0
+DASF-Net,Cardiomegaly,>32,827,758,758,0,0
+DASF-Net,Consolidation,"(4,8]",0,0,0,0,0
+DASF-Net,Consolidation,"(8,16]",0,0,0,0,0
+DASF-Net,Consolidation,"(16,32]",2,1,1,0,0
+DASF-Net,Consolidation,>32,107,65,65,0,0
+DASF-Net,ILD,"(4,8]",0,0,0,0,0
+DASF-Net,ILD,"(8,16]",0,0,0,0,0
+DASF-Net,ILD,"(16,32]",0,0,0,0,0
+DASF-Net,ILD,>32,180,122,122,0,0
+DASF-Net,Infiltration,"(4,8]",0,0,0,0,0
+DASF-Net,Infiltration,"(8,16]",0,0,0,0,0
+DASF-Net,Infiltration,"(16,32]",5,4,4,0,0
+DASF-Net,Infiltration,>32,201,125,125,0,0
+DASF-Net,Lung Opacity,"(4,8]",0,0,0,0,0
+DASF-Net,Lung Opacity,"(8,16]",12,2,2,0,0
+DASF-Net,Lung Opacity,"(16,32]",32,14,14,0,0
+DASF-Net,Lung Opacity,>32,404,240,240,0,0
+DASF-Net,Nodule/Mass,"(4,8]",51,18,18,0,0
+DASF-Net,Nodule/Mass,"(8,16]",120,74,74,0,0
+DASF-Net,Nodule/Mass,"(16,32]",114,61,61,0,0
+DASF-Net,Nodule/Mass,>32,124,70,70,0,0
+DASF-Net,Other lesion,"(4,8]",8,3,3,0,0
+DASF-Net,Other lesion,"(8,16]",36,9,9,0,0
+DASF-Net,Other lesion,"(16,32]",45,11,11,0,0
+DASF-Net,Other lesion,>32,312,94,94,0,0
+DASF-Net,Pleural effusion,"(4,8]",0,0,0,0,0
+DASF-Net,Pleural effusion,"(8,16]",7,1,1,0,0
+DASF-Net,Pleural effusion,"(16,32]",97,72,72,0,0
+DASF-Net,Pleural effusion,>32,339,291,291,0,0
+DASF-Net,Pleural thickening,"(4,8]",4,0,0,0,0
+DASF-Net,Pleural thickening,"(8,16]",109,42,42,0,0
+DASF-Net,Pleural thickening,"(16,32]",356,229,229,0,0
+DASF-Net,Pleural thickening,>32,406,268,268,0,0
+DASF-Net,Pneumothorax,"(4,8]",0,0,0,0,0
+DASF-Net,Pneumothorax,"(8,16]",0,0,0,0,0
+DASF-Net,Pneumothorax,"(16,32]",4,0,0,0,0
+DASF-Net,Pneumothorax,>32,37,19,19,0,0
+DASF-Net,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+DASF-Net,Pulmonary fibrosis,"(8,16]",41,16,16,0,0
+DASF-Net,Pulmonary fibrosis,"(16,32]",175,97,97,0,0
+DASF-Net,Pulmonary fibrosis,>32,560,368,368,0,0
+− P2,Aortic enlargement,"(4,8]",0,0,0,0,0
+− P2,Aortic enlargement,"(8,16]",0,0,0,0,0
+− P2,Aortic enlargement,"(16,32]",0,0,0,0,0
+− P2,Aortic enlargement,>32,1086,993,1001,37,45
+− P2,Atelectasis,"(4,8]",0,0,0,0,0
+− P2,Atelectasis,"(8,16]",0,0,0,0,0
+− P2,Atelectasis,"(16,32]",1,0,0,0,0
+− P2,Atelectasis,>32,53,18,19,4,5
+− P2,Calcification,"(4,8]",2,0,0,0,0
+− P2,Calcification,"(8,16]",34,14,13,3,2
+− P2,Calcification,"(16,32]",54,27,23,7,3
+− P2,Calcification,>32,103,52,43,10,1
+− P2,Cardiomegaly,"(4,8]",0,0,0,0,0
+− P2,Cardiomegaly,"(8,16]",0,0,0,0,0
+− P2,Cardiomegaly,"(16,32]",1,1,1,0,0
+− P2,Cardiomegaly,>32,827,758,761,25,28
+− P2,Consolidation,"(4,8]",0,0,0,0,0
+− P2,Consolidation,"(8,16]",0,0,0,0,0
+− P2,Consolidation,"(16,32]",2,1,1,0,0
+− P2,Consolidation,>32,107,65,67,8,10
+− P2,ILD,"(4,8]",0,0,0,0,0
+− P2,ILD,"(8,16]",0,0,0,0,0
+− P2,ILD,"(16,32]",0,0,0,0,0
+− P2,ILD,>32,180,122,128,10,16
+− P2,Infiltration,"(4,8]",0,0,0,0,0
+− P2,Infiltration,"(8,16]",0,0,0,0,0
+− P2,Infiltration,"(16,32]",5,4,2,2,0
+− P2,Infiltration,>32,201,125,126,18,19
+− P2,Lung Opacity,"(4,8]",0,0,0,0,0
+− P2,Lung Opacity,"(8,16]",12,2,2,1,1
+− P2,Lung Opacity,"(16,32]",32,14,11,4,1
+− P2,Lung Opacity,>32,404,240,242,37,39
+− P2,Nodule/Mass,"(4,8]",51,18,16,6,4
+− P2,Nodule/Mass,"(8,16]",120,74,70,13,9
+− P2,Nodule/Mass,"(16,32]",114,61,60,9,8
+− P2,Nodule/Mass,>32,124,70,74,9,13
+− P2,Other lesion,"(4,8]",8,3,3,0,0
+− P2,Other lesion,"(8,16]",36,9,10,4,5
+− P2,Other lesion,"(16,32]",45,11,7,6,2
+− P2,Other lesion,>32,312,94,90,24,20
+− P2,Pleural effusion,"(4,8]",0,0,0,0,0
+− P2,Pleural effusion,"(8,16]",7,1,2,0,1
+− P2,Pleural effusion,"(16,32]",97,72,72,8,8
+− P2,Pleural effusion,>32,339,291,288,19,16
+− P2,Pleural thickening,"(4,8]",4,0,0,0,0
+− P2,Pleural thickening,"(8,16]",109,42,46,8,12
+− P2,Pleural thickening,"(16,32]",356,229,227,28,26
+− P2,Pleural thickening,>32,406,268,247,44,23
+− P2,Pneumothorax,"(4,8]",0,0,0,0,0
+− P2,Pneumothorax,"(8,16]",0,0,0,0,0
+− P2,Pneumothorax,"(16,32]",4,0,0,0,0
+− P2,Pneumothorax,>32,37,19,20,5,6
+− P2,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+− P2,Pulmonary fibrosis,"(8,16]",41,16,21,1,6
+− P2,Pulmonary fibrosis,"(16,32]",175,97,92,18,13
+− P2,Pulmonary fibrosis,>32,560,368,368,51,51
+− ASFF,Aortic enlargement,"(4,8]",0,0,0,0,0
+− ASFF,Aortic enlargement,"(8,16]",0,0,0,0,0
+− ASFF,Aortic enlargement,"(16,32]",0,0,0,0,0
+− ASFF,Aortic enlargement,>32,1086,993,993,37,37
+− ASFF,Atelectasis,"(4,8]",0,0,0,0,0
+− ASFF,Atelectasis,"(8,16]",0,0,0,0,0
+− ASFF,Atelectasis,"(16,32]",1,0,0,0,0
+− ASFF,Atelectasis,>32,53,18,17,4,3
+− ASFF,Calcification,"(4,8]",2,0,1,0,1
+− ASFF,Calcification,"(8,16]",34,14,14,2,2
+− ASFF,Calcification,"(16,32]",54,27,24,7,4
+− ASFF,Calcification,>32,103,52,48,11,7
+− ASFF,Cardiomegaly,"(4,8]",0,0,0,0,0
+− ASFF,Cardiomegaly,"(8,16]",0,0,0,0,0
+− ASFF,Cardiomegaly,"(16,32]",1,1,1,0,0
+− ASFF,Cardiomegaly,>32,827,758,757,32,31
+− ASFF,Consolidation,"(4,8]",0,0,0,0,0
+− ASFF,Consolidation,"(8,16]",0,0,0,0,0
+− ASFF,Consolidation,"(16,32]",2,1,1,0,0
+− ASFF,Consolidation,>32,107,65,58,15,8
+− ASFF,ILD,"(4,8]",0,0,0,0,0
+− ASFF,ILD,"(8,16]",0,0,0,0,0
+− ASFF,ILD,"(16,32]",0,0,0,0,0
+− ASFF,ILD,>32,180,122,122,12,12
+− ASFF,Infiltration,"(4,8]",0,0,0,0,0
+− ASFF,Infiltration,"(8,16]",0,0,0,0,0
+− ASFF,Infiltration,"(16,32]",5,4,2,2,0
+− ASFF,Infiltration,>32,201,125,129,12,16
+− ASFF,Lung Opacity,"(4,8]",0,0,0,0,0
+− ASFF,Lung Opacity,"(8,16]",12,2,2,1,1
+− ASFF,Lung Opacity,"(16,32]",32,14,12,3,1
+− ASFF,Lung Opacity,>32,404,240,225,47,32
+− ASFF,Nodule/Mass,"(4,8]",51,18,21,1,4
+− ASFF,Nodule/Mass,"(8,16]",120,74,75,6,7
+− ASFF,Nodule/Mass,"(16,32]",114,61,53,11,3
+− ASFF,Nodule/Mass,>32,124,70,76,8,14
+− ASFF,Other lesion,"(4,8]",8,3,2,1,0
+− ASFF,Other lesion,"(8,16]",36,9,10,1,2
+− ASFF,Other lesion,"(16,32]",45,11,10,4,3
+− ASFF,Other lesion,>32,312,94,103,15,24
+− ASFF,Pleural effusion,"(4,8]",0,0,0,0,0
+− ASFF,Pleural effusion,"(8,16]",7,1,1,0,0
+− ASFF,Pleural effusion,"(16,32]",97,72,77,6,11
+− ASFF,Pleural effusion,>32,339,291,276,29,14
+− ASFF,Pleural thickening,"(4,8]",4,0,0,0,0
+− ASFF,Pleural thickening,"(8,16]",109,42,45,7,10
+− ASFF,Pleural thickening,"(16,32]",356,229,229,24,24
+− ASFF,Pleural thickening,>32,406,268,245,47,24
+− ASFF,Pneumothorax,"(4,8]",0,0,0,0,0
+− ASFF,Pneumothorax,"(8,16]",0,0,0,0,0
+− ASFF,Pneumothorax,"(16,32]",4,0,0,0,0
+− ASFF,Pneumothorax,>32,37,19,20,5,6
+− ASFF,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+− ASFF,Pulmonary fibrosis,"(8,16]",41,16,19,1,4
+− ASFF,Pulmonary fibrosis,"(16,32]",175,97,89,14,6
+− ASFF,Pulmonary fibrosis,>32,560,368,362,47,41
+S 主干,Aortic enlargement,"(4,8]",0,0,0,0,0
+S 主干,Aortic enlargement,"(8,16]",0,0,0,0,0
+S 主干,Aortic enlargement,"(16,32]",0,0,0,0,0
+S 主干,Aortic enlargement,>32,1086,993,1009,32,48
+S 主干,Atelectasis,"(4,8]",0,0,0,0,0
+S 主干,Atelectasis,"(8,16]",0,0,0,0,0
+S 主干,Atelectasis,"(16,32]",1,0,0,0,0
+S 主干,Atelectasis,>32,53,18,22,2,6
+S 主干,Calcification,"(4,8]",2,0,0,0,0
+S 主干,Calcification,"(8,16]",34,14,14,2,2
+S 主干,Calcification,"(16,32]",54,27,23,4,0
+S 主干,Calcification,>32,103,52,47,11,6
+S 主干,Cardiomegaly,"(4,8]",0,0,0,0,0
+S 主干,Cardiomegaly,"(8,16]",0,0,0,0,0
+S 主干,Cardiomegaly,"(16,32]",1,1,1,0,0
+S 主干,Cardiomegaly,>32,827,758,746,38,26
+S 主干,Consolidation,"(4,8]",0,0,0,0,0
+S 主干,Consolidation,"(8,16]",0,0,0,0,0
+S 主干,Consolidation,"(16,32]",2,1,0,1,0
+S 主干,Consolidation,>32,107,65,67,9,11
+S 主干,ILD,"(4,8]",0,0,0,0,0
+S 主干,ILD,"(8,16]",0,0,0,0,0
+S 主干,ILD,"(16,32]",0,0,0,0,0
+S 主干,ILD,>32,180,122,134,8,20
+S 主干,Infiltration,"(4,8]",0,0,0,0,0
+S 主干,Infiltration,"(8,16]",0,0,0,0,0
+S 主干,Infiltration,"(16,32]",5,4,2,2,0
+S 主干,Infiltration,>32,201,125,121,20,16
+S 主干,Lung Opacity,"(4,8]",0,0,0,0,0
+S 主干,Lung Opacity,"(8,16]",12,2,1,1,0
+S 主干,Lung Opacity,"(16,32]",32,14,11,4,1
+S 主干,Lung Opacity,>32,404,240,248,29,37
+S 主干,Nodule/Mass,"(4,8]",51,18,22,1,5
+S 主干,Nodule/Mass,"(8,16]",120,74,68,15,9
+S 主干,Nodule/Mass,"(16,32]",114,61,56,10,5
+S 主干,Nodule/Mass,>32,124,70,73,8,11
+S 主干,Other lesion,"(4,8]",8,3,3,0,0
+S 主干,Other lesion,"(8,16]",36,9,8,5,4
+S 主干,Other lesion,"(16,32]",45,11,9,5,3
+S 主干,Other lesion,>32,312,94,101,22,29
+S 主干,Pleural effusion,"(4,8]",0,0,0,0,0
+S 主干,Pleural effusion,"(8,16]",7,1,2,0,1
+S 主干,Pleural effusion,"(16,32]",97,72,76,5,9
+S 主干,Pleural effusion,>32,339,291,292,15,16
+S 主干,Pleural thickening,"(4,8]",4,0,0,0,0
+S 主干,Pleural thickening,"(8,16]",109,42,45,10,13
+S 主干,Pleural thickening,"(16,32]",356,229,231,26,28
+S 主干,Pleural thickening,>32,406,268,266,32,30
+S 主干,Pneumothorax,"(4,8]",0,0,0,0,0
+S 主干,Pneumothorax,"(8,16]",0,0,0,0,0
+S 主干,Pneumothorax,"(16,32]",4,0,0,0,0
+S 主干,Pneumothorax,>32,37,19,16,5,2
+S 主干,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+S 主干,Pulmonary fibrosis,"(8,16]",41,16,19,1,4
+S 主干,Pulmonary fibrosis,"(16,32]",175,97,94,17,14
+S 主干,Pulmonary fibrosis,>32,560,368,368,48,48
+DASF-Net · 基础输入,Aortic enlargement,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Aortic enlargement,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Aortic enlargement,"(16,32]",0,0,0,0,0
+DASF-Net · 基础输入,Aortic enlargement,>32,1086,993,1003,47,57
+DASF-Net · 基础输入,Atelectasis,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Atelectasis,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Atelectasis,"(16,32]",1,0,0,0,0
+DASF-Net · 基础输入,Atelectasis,>32,53,18,16,6,4
+DASF-Net · 基础输入,Calcification,"(4,8]",2,0,0,0,0
+DASF-Net · 基础输入,Calcification,"(8,16]",34,14,10,6,2
+DASF-Net · 基础输入,Calcification,"(16,32]",54,27,10,19,2
+DASF-Net · 基础输入,Calcification,>32,103,52,12,44,4
+DASF-Net · 基础输入,Cardiomegaly,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Cardiomegaly,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Cardiomegaly,"(16,32]",1,1,1,0,0
+DASF-Net · 基础输入,Cardiomegaly,>32,827,758,734,65,41
+DASF-Net · 基础输入,Consolidation,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Consolidation,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Consolidation,"(16,32]",2,1,0,1,0
+DASF-Net · 基础输入,Consolidation,>32,107,65,48,24,7
+DASF-Net · 基础输入,ILD,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,ILD,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,ILD,"(16,32]",0,0,0,0,0
+DASF-Net · 基础输入,ILD,>32,180,122,68,61,7
+DASF-Net · 基础输入,Infiltration,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Infiltration,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Infiltration,"(16,32]",5,4,0,4,0
+DASF-Net · 基础输入,Infiltration,>32,201,125,98,44,17
+DASF-Net · 基础输入,Lung Opacity,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Lung Opacity,"(8,16]",12,2,0,2,0
+DASF-Net · 基础输入,Lung Opacity,"(16,32]",32,14,1,13,0
+DASF-Net · 基础输入,Lung Opacity,>32,404,240,187,88,35
+DASF-Net · 基础输入,Nodule/Mass,"(4,8]",51,18,2,16,0
+DASF-Net · 基础输入,Nodule/Mass,"(8,16]",120,74,29,49,4
+DASF-Net · 基础输入,Nodule/Mass,"(16,32]",114,61,20,43,2
+DASF-Net · 基础输入,Nodule/Mass,>32,124,70,38,39,7
+DASF-Net · 基础输入,Other lesion,"(4,8]",8,3,2,1,0
+DASF-Net · 基础输入,Other lesion,"(8,16]",36,9,3,6,0
+DASF-Net · 基础输入,Other lesion,"(16,32]",45,11,1,11,1
+DASF-Net · 基础输入,Other lesion,>32,312,94,62,49,17
+DASF-Net · 基础输入,Pleural effusion,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Pleural effusion,"(8,16]",7,1,0,1,0
+DASF-Net · 基础输入,Pleural effusion,"(16,32]",97,72,51,27,6
+DASF-Net · 基础输入,Pleural effusion,>32,339,291,263,47,19
+DASF-Net · 基础输入,Pleural thickening,"(4,8]",4,0,0,0,0
+DASF-Net · 基础输入,Pleural thickening,"(8,16]",109,42,24,25,7
+DASF-Net · 基础输入,Pleural thickening,"(16,32]",356,229,187,77,35
+DASF-Net · 基础输入,Pleural thickening,>32,406,268,203,91,26
+DASF-Net · 基础输入,Pneumothorax,"(4,8]",0,0,0,0,0
+DASF-Net · 基础输入,Pneumothorax,"(8,16]",0,0,0,0,0
+DASF-Net · 基础输入,Pneumothorax,"(16,32]",4,0,0,0,0
+DASF-Net · 基础输入,Pneumothorax,>32,37,19,12,11,4
+DASF-Net · 基础输入,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+DASF-Net · 基础输入,Pulmonary fibrosis,"(8,16]",41,16,2,14,0
+DASF-Net · 基础输入,Pulmonary fibrosis,"(16,32]",175,97,22,77,2
+DASF-Net · 基础输入,Pulmonary fibrosis,>32,560,368,229,171,32
+Mosaic 0,Aortic enlargement,"(4,8]",0,0,0,0,0
+Mosaic 0,Aortic enlargement,"(8,16]",0,0,0,0,0
+Mosaic 0,Aortic enlargement,"(16,32]",0,0,0,0,0
+Mosaic 0,Aortic enlargement,>32,1086,993,999,39,45
+Mosaic 0,Atelectasis,"(4,8]",0,0,0,0,0
+Mosaic 0,Atelectasis,"(8,16]",0,0,0,0,0
+Mosaic 0,Atelectasis,"(16,32]",1,0,0,0,0
+Mosaic 0,Atelectasis,>32,53,18,22,4,8
+Mosaic 0,Calcification,"(4,8]",2,0,0,0,0
+Mosaic 0,Calcification,"(8,16]",34,14,16,2,4
+Mosaic 0,Calcification,"(16,32]",54,27,27,6,6
+Mosaic 0,Calcification,>32,103,52,51,9,8
+Mosaic 0,Cardiomegaly,"(4,8]",0,0,0,0,0
+Mosaic 0,Cardiomegaly,"(8,16]",0,0,0,0,0
+Mosaic 0,Cardiomegaly,"(16,32]",1,1,1,0,0
+Mosaic 0,Cardiomegaly,>32,827,758,753,38,33
+Mosaic 0,Consolidation,"(4,8]",0,0,0,0,0
+Mosaic 0,Consolidation,"(8,16]",0,0,0,0,0
+Mosaic 0,Consolidation,"(16,32]",2,1,1,1,1
+Mosaic 0,Consolidation,>32,107,65,64,11,10
+Mosaic 0,ILD,"(4,8]",0,0,0,0,0
+Mosaic 0,ILD,"(8,16]",0,0,0,0,0
+Mosaic 0,ILD,"(16,32]",0,0,0,0,0
+Mosaic 0,ILD,>32,180,122,125,14,17
+Mosaic 0,Infiltration,"(4,8]",0,0,0,0,0
+Mosaic 0,Infiltration,"(8,16]",0,0,0,0,0
+Mosaic 0,Infiltration,"(16,32]",5,4,1,3,0
+Mosaic 0,Infiltration,>32,201,125,125,18,18
+Mosaic 0,Lung Opacity,"(4,8]",0,0,0,0,0
+Mosaic 0,Lung Opacity,"(8,16]",12,2,1,1,0
+Mosaic 0,Lung Opacity,"(16,32]",32,14,10,5,1
+Mosaic 0,Lung Opacity,>32,404,240,252,36,48
+Mosaic 0,Nodule/Mass,"(4,8]",51,18,16,4,2
+Mosaic 0,Nodule/Mass,"(8,16]",120,74,77,8,11
+Mosaic 0,Nodule/Mass,"(16,32]",114,61,51,14,4
+Mosaic 0,Nodule/Mass,>32,124,70,78,3,11
+Mosaic 0,Other lesion,"(4,8]",8,3,2,1,0
+Mosaic 0,Other lesion,"(8,16]",36,9,10,3,4
+Mosaic 0,Other lesion,"(16,32]",45,11,6,7,2
+Mosaic 0,Other lesion,>32,312,94,102,19,27
+Mosaic 0,Pleural effusion,"(4,8]",0,0,0,0,0
+Mosaic 0,Pleural effusion,"(8,16]",7,1,1,0,0
+Mosaic 0,Pleural effusion,"(16,32]",97,72,73,7,8
+Mosaic 0,Pleural effusion,>32,339,291,284,24,17
+Mosaic 0,Pleural thickening,"(4,8]",4,0,0,0,0
+Mosaic 0,Pleural thickening,"(8,16]",109,42,46,5,9
+Mosaic 0,Pleural thickening,"(16,32]",356,229,227,24,22
+Mosaic 0,Pleural thickening,>32,406,268,264,31,27
+Mosaic 0,Pneumothorax,"(4,8]",0,0,0,0,0
+Mosaic 0,Pneumothorax,"(8,16]",0,0,0,0,0
+Mosaic 0,Pneumothorax,"(16,32]",4,0,0,0,0
+Mosaic 0,Pneumothorax,>32,37,19,16,5,2
+Mosaic 0,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+Mosaic 0,Pulmonary fibrosis,"(8,16]",41,16,15,3,2
+Mosaic 0,Pulmonary fibrosis,"(16,32]",175,97,91,17,11
+Mosaic 0,Pulmonary fibrosis,>32,560,368,359,50,41
+Mosaic 0.3,Aortic enlargement,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Aortic enlargement,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Aortic enlargement,"(16,32]",0,0,0,0,0
+Mosaic 0.3,Aortic enlargement,>32,1086,993,1009,32,48
+Mosaic 0.3,Atelectasis,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Atelectasis,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Atelectasis,"(16,32]",1,0,0,0,0
+Mosaic 0.3,Atelectasis,>32,53,18,22,4,8
+Mosaic 0.3,Calcification,"(4,8]",2,0,0,0,0
+Mosaic 0.3,Calcification,"(8,16]",34,14,14,3,3
+Mosaic 0.3,Calcification,"(16,32]",54,27,22,9,4
+Mosaic 0.3,Calcification,>32,103,52,47,10,5
+Mosaic 0.3,Cardiomegaly,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Cardiomegaly,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Cardiomegaly,"(16,32]",1,1,1,0,0
+Mosaic 0.3,Cardiomegaly,>32,827,758,763,32,37
+Mosaic 0.3,Consolidation,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Consolidation,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Consolidation,"(16,32]",2,1,1,0,0
+Mosaic 0.3,Consolidation,>32,107,65,71,9,15
+Mosaic 0.3,ILD,"(4,8]",0,0,0,0,0
+Mosaic 0.3,ILD,"(8,16]",0,0,0,0,0
+Mosaic 0.3,ILD,"(16,32]",0,0,0,0,0
+Mosaic 0.3,ILD,>32,180,122,119,21,18
+Mosaic 0.3,Infiltration,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Infiltration,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Infiltration,"(16,32]",5,4,3,1,0
+Mosaic 0.3,Infiltration,>32,201,125,128,18,21
+Mosaic 0.3,Lung Opacity,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Lung Opacity,"(8,16]",12,2,2,1,1
+Mosaic 0.3,Lung Opacity,"(16,32]",32,14,13,3,2
+Mosaic 0.3,Lung Opacity,>32,404,240,244,36,40
+Mosaic 0.3,Nodule/Mass,"(4,8]",51,18,14,5,1
+Mosaic 0.3,Nodule/Mass,"(8,16]",120,74,75,11,12
+Mosaic 0.3,Nodule/Mass,"(16,32]",114,61,66,3,8
+Mosaic 0.3,Nodule/Mass,>32,124,70,75,7,12
+Mosaic 0.3,Other lesion,"(4,8]",8,3,3,0,0
+Mosaic 0.3,Other lesion,"(8,16]",36,9,10,1,2
+Mosaic 0.3,Other lesion,"(16,32]",45,11,9,4,2
+Mosaic 0.3,Other lesion,>32,312,94,96,23,25
+Mosaic 0.3,Pleural effusion,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Pleural effusion,"(8,16]",7,1,2,0,1
+Mosaic 0.3,Pleural effusion,"(16,32]",97,72,79,6,13
+Mosaic 0.3,Pleural effusion,>32,339,291,296,15,20
+Mosaic 0.3,Pleural thickening,"(4,8]",4,0,0,0,0
+Mosaic 0.3,Pleural thickening,"(8,16]",109,42,35,9,2
+Mosaic 0.3,Pleural thickening,"(16,32]",356,229,220,33,24
+Mosaic 0.3,Pleural thickening,>32,406,268,259,30,21
+Mosaic 0.3,Pneumothorax,"(4,8]",0,0,0,0,0
+Mosaic 0.3,Pneumothorax,"(8,16]",0,0,0,0,0
+Mosaic 0.3,Pneumothorax,"(16,32]",4,0,0,0,0
+Mosaic 0.3,Pneumothorax,>32,37,19,15,7,3
+Mosaic 0.3,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+Mosaic 0.3,Pulmonary fibrosis,"(8,16]",41,16,14,3,1
+Mosaic 0.3,Pulmonary fibrosis,"(16,32]",175,97,88,21,12
+Mosaic 0.3,Pulmonary fibrosis,>32,560,368,354,52,38
+Mosaic 0.6,Aortic enlargement,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Aortic enlargement,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Aortic enlargement,"(16,32]",0,0,0,0,0
+Mosaic 0.6,Aortic enlargement,>32,1086,993,997,40,44
+Mosaic 0.6,Atelectasis,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Atelectasis,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Atelectasis,"(16,32]",1,0,0,0,0
+Mosaic 0.6,Atelectasis,>32,53,18,23,3,8
+Mosaic 0.6,Calcification,"(4,8]",2,0,0,0,0
+Mosaic 0.6,Calcification,"(8,16]",34,14,17,1,4
+Mosaic 0.6,Calcification,"(16,32]",54,27,24,7,4
+Mosaic 0.6,Calcification,>32,103,52,47,11,6
+Mosaic 0.6,Cardiomegaly,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Cardiomegaly,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Cardiomegaly,"(16,32]",1,1,0,1,0
+Mosaic 0.6,Cardiomegaly,>32,827,758,751,33,26
+Mosaic 0.6,Consolidation,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Consolidation,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Consolidation,"(16,32]",2,1,1,0,0
+Mosaic 0.6,Consolidation,>32,107,65,63,9,7
+Mosaic 0.6,ILD,"(4,8]",0,0,0,0,0
+Mosaic 0.6,ILD,"(8,16]",0,0,0,0,0
+Mosaic 0.6,ILD,"(16,32]",0,0,0,0,0
+Mosaic 0.6,ILD,>32,180,122,132,7,17
+Mosaic 0.6,Infiltration,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Infiltration,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Infiltration,"(16,32]",5,4,2,2,0
+Mosaic 0.6,Infiltration,>32,201,125,121,22,18
+Mosaic 0.6,Lung Opacity,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Lung Opacity,"(8,16]",12,2,2,1,1
+Mosaic 0.6,Lung Opacity,"(16,32]",32,14,12,3,1
+Mosaic 0.6,Lung Opacity,>32,404,240,267,22,49
+Mosaic 0.6,Nodule/Mass,"(4,8]",51,18,19,3,4
+Mosaic 0.6,Nodule/Mass,"(8,16]",120,74,72,9,7
+Mosaic 0.6,Nodule/Mass,"(16,32]",114,61,60,8,7
+Mosaic 0.6,Nodule/Mass,>32,124,70,75,8,13
+Mosaic 0.6,Other lesion,"(4,8]",8,3,3,0,0
+Mosaic 0.6,Other lesion,"(8,16]",36,9,8,3,2
+Mosaic 0.6,Other lesion,"(16,32]",45,11,10,4,3
+Mosaic 0.6,Other lesion,>32,312,94,115,17,38
+Mosaic 0.6,Pleural effusion,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Pleural effusion,"(8,16]",7,1,1,0,0
+Mosaic 0.6,Pleural effusion,"(16,32]",97,72,80,2,10
+Mosaic 0.6,Pleural effusion,>32,339,291,289,18,16
+Mosaic 0.6,Pleural thickening,"(4,8]",4,0,0,0,0
+Mosaic 0.6,Pleural thickening,"(8,16]",109,42,50,5,13
+Mosaic 0.6,Pleural thickening,"(16,32]",356,229,239,20,30
+Mosaic 0.6,Pleural thickening,>32,406,268,265,25,22
+Mosaic 0.6,Pneumothorax,"(4,8]",0,0,0,0,0
+Mosaic 0.6,Pneumothorax,"(8,16]",0,0,0,0,0
+Mosaic 0.6,Pneumothorax,"(16,32]",4,0,0,0,0
+Mosaic 0.6,Pneumothorax,>32,37,19,18,4,3
+Mosaic 0.6,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+Mosaic 0.6,Pulmonary fibrosis,"(8,16]",41,16,17,2,3
+Mosaic 0.6,Pulmonary fibrosis,"(16,32]",175,97,89,21,13
+Mosaic 0.6,Pulmonary fibrosis,>32,560,368,346,60,38
+− 亮度与翻转,Aortic enlargement,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Aortic enlargement,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Aortic enlargement,"(16,32]",0,0,0,0,0
+− 亮度与翻转,Aortic enlargement,>32,1086,993,1013,26,46
+− 亮度与翻转,Atelectasis,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Atelectasis,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Atelectasis,"(16,32]",1,0,0,0,0
+− 亮度与翻转,Atelectasis,>32,53,18,22,2,6
+− 亮度与翻转,Calcification,"(4,8]",2,0,1,0,1
+− 亮度与翻转,Calcification,"(8,16]",34,14,15,1,2
+− 亮度与翻转,Calcification,"(16,32]",54,27,21,10,4
+− 亮度与翻转,Calcification,>32,103,52,34,20,2
+− 亮度与翻转,Cardiomegaly,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Cardiomegaly,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Cardiomegaly,"(16,32]",1,1,1,0,0
+− 亮度与翻转,Cardiomegaly,>32,827,758,745,50,37
+− 亮度与翻转,Consolidation,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Consolidation,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Consolidation,"(16,32]",2,1,1,0,0
+− 亮度与翻转,Consolidation,>32,107,65,55,15,5
+− 亮度与翻转,ILD,"(4,8]",0,0,0,0,0
+− 亮度与翻转,ILD,"(8,16]",0,0,0,0,0
+− 亮度与翻转,ILD,"(16,32]",0,0,0,0,0
+− 亮度与翻转,ILD,>32,180,122,118,24,20
+− 亮度与翻转,Infiltration,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Infiltration,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Infiltration,"(16,32]",5,4,1,3,0
+− 亮度与翻转,Infiltration,>32,201,125,116,24,15
+− 亮度与翻转,Lung Opacity,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Lung Opacity,"(8,16]",12,2,1,2,1
+− 亮度与翻转,Lung Opacity,"(16,32]",32,14,11,7,4
+− 亮度与翻转,Lung Opacity,>32,404,240,222,49,31
+− 亮度与翻转,Nodule/Mass,"(4,8]",51,18,19,2,3
+− 亮度与翻转,Nodule/Mass,"(8,16]",120,74,64,14,4
+− 亮度与翻转,Nodule/Mass,"(16,32]",114,61,56,9,4
+− 亮度与翻转,Nodule/Mass,>32,124,70,63,14,7
+− 亮度与翻转,Other lesion,"(4,8]",8,3,2,1,0
+− 亮度与翻转,Other lesion,"(8,16]",36,9,6,4,1
+− 亮度与翻转,Other lesion,"(16,32]",45,11,5,9,3
+− 亮度与翻转,Other lesion,>32,312,94,94,27,27
+− 亮度与翻转,Pleural effusion,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Pleural effusion,"(8,16]",7,1,1,0,0
+− 亮度与翻转,Pleural effusion,"(16,32]",97,72,75,7,10
+− 亮度与翻转,Pleural effusion,>32,339,291,282,25,16
+− 亮度与翻转,Pleural thickening,"(4,8]",4,0,0,0,0
+− 亮度与翻转,Pleural thickening,"(8,16]",109,42,40,15,13
+− 亮度与翻转,Pleural thickening,"(16,32]",356,229,219,33,23
+− 亮度与翻转,Pleural thickening,>32,406,268,265,33,30
+− 亮度与翻转,Pneumothorax,"(4,8]",0,0,0,0,0
+− 亮度与翻转,Pneumothorax,"(8,16]",0,0,0,0,0
+− 亮度与翻转,Pneumothorax,"(16,32]",4,0,0,0,0
+− 亮度与翻转,Pneumothorax,>32,37,19,16,6,3
+− 亮度与翻转,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+− 亮度与翻转,Pulmonary fibrosis,"(8,16]",41,16,13,5,2
+− 亮度与翻转,Pulmonary fibrosis,"(16,32]",175,97,83,26,12
+− 亮度与翻转,Pulmonary fibrosis,>32,560,368,342,64,38
+− 后置几何与 MixUp,Aortic enlargement,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Aortic enlargement,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Aortic enlargement,"(16,32]",0,0,0,0,0
+− 后置几何与 MixUp,Aortic enlargement,>32,1086,993,980,64,51
+− 后置几何与 MixUp,Atelectasis,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Atelectasis,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Atelectasis,"(16,32]",1,0,0,0,0
+− 后置几何与 MixUp,Atelectasis,>32,53,18,22,4,8
+− 后置几何与 MixUp,Calcification,"(4,8]",2,0,0,0,0
+− 后置几何与 MixUp,Calcification,"(8,16]",34,14,9,5,0
+− 后置几何与 MixUp,Calcification,"(16,32]",54,27,14,15,2
+− 后置几何与 MixUp,Calcification,>32,103,52,42,19,9
+− 后置几何与 MixUp,Cardiomegaly,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Cardiomegaly,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Cardiomegaly,"(16,32]",1,1,1,0,0
+− 后置几何与 MixUp,Cardiomegaly,>32,827,758,733,57,32
+− 后置几何与 MixUp,Consolidation,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Consolidation,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Consolidation,"(16,32]",2,1,0,1,0
+− 后置几何与 MixUp,Consolidation,>32,107,65,70,10,15
+− 后置几何与 MixUp,ILD,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,ILD,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,ILD,"(16,32]",0,0,0,0,0
+− 后置几何与 MixUp,ILD,>32,180,122,120,22,20
+− 后置几何与 MixUp,Infiltration,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Infiltration,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Infiltration,"(16,32]",5,4,2,2,0
+− 后置几何与 MixUp,Infiltration,>32,201,125,125,20,20
+− 后置几何与 MixUp,Lung Opacity,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Lung Opacity,"(8,16]",12,2,1,1,0
+− 后置几何与 MixUp,Lung Opacity,"(16,32]",32,14,7,8,1
+− 后置几何与 MixUp,Lung Opacity,>32,404,240,222,60,42
+− 后置几何与 MixUp,Nodule/Mass,"(4,8]",51,18,12,9,3
+− 后置几何与 MixUp,Nodule/Mass,"(8,16]",120,74,66,17,9
+− 后置几何与 MixUp,Nodule/Mass,"(16,32]",114,61,47,20,6
+− 后置几何与 MixUp,Nodule/Mass,>32,124,70,69,13,12
+− 后置几何与 MixUp,Other lesion,"(4,8]",8,3,2,1,0
+− 后置几何与 MixUp,Other lesion,"(8,16]",36,9,8,3,2
+− 后置几何与 MixUp,Other lesion,"(16,32]",45,11,5,7,1
+− 后置几何与 MixUp,Other lesion,>32,312,94,102,26,34
+− 后置几何与 MixUp,Pleural effusion,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Pleural effusion,"(8,16]",7,1,1,0,0
+− 后置几何与 MixUp,Pleural effusion,"(16,32]",97,72,62,18,8
+− 后置几何与 MixUp,Pleural effusion,>32,339,291,255,50,14
+− 后置几何与 MixUp,Pleural thickening,"(4,8]",4,0,0,0,0
+− 后置几何与 MixUp,Pleural thickening,"(8,16]",109,42,36,11,5
+− 后置几何与 MixUp,Pleural thickening,"(16,32]",356,229,183,62,16
+− 后置几何与 MixUp,Pleural thickening,>32,406,268,232,68,32
+− 后置几何与 MixUp,Pneumothorax,"(4,8]",0,0,0,0,0
+− 后置几何与 MixUp,Pneumothorax,"(8,16]",0,0,0,0,0
+− 后置几何与 MixUp,Pneumothorax,"(16,32]",4,0,0,0,0
+− 后置几何与 MixUp,Pneumothorax,>32,37,19,13,9,3
+− 后置几何与 MixUp,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+− 后置几何与 MixUp,Pulmonary fibrosis,"(8,16]",41,16,11,9,4
+− 后置几何与 MixUp,Pulmonary fibrosis,"(16,32]",175,97,64,40,7
+− 后置几何与 MixUp,Pulmonary fibrosis,>32,560,368,350,67,49
+改用原生筛框,Aortic enlargement,"(4,8]",0,0,0,0,0
+改用原生筛框,Aortic enlargement,"(8,16]",0,0,0,0,0
+改用原生筛框,Aortic enlargement,"(16,32]",0,0,0,0,0
+改用原生筛框,Aortic enlargement,>32,1086,993,1008,35,50
+改用原生筛框,Atelectasis,"(4,8]",0,0,0,0,0
+改用原生筛框,Atelectasis,"(8,16]",0,0,0,0,0
+改用原生筛框,Atelectasis,"(16,32]",1,0,0,0,0
+改用原生筛框,Atelectasis,>32,53,18,20,2,4
+改用原生筛框,Calcification,"(4,8]",2,0,0,0,0
+改用原生筛框,Calcification,"(8,16]",34,14,13,3,2
+改用原生筛框,Calcification,"(16,32]",54,27,23,7,3
+改用原生筛框,Calcification,>32,103,52,50,9,7
+改用原生筛框,Cardiomegaly,"(4,8]",0,0,0,0,0
+改用原生筛框,Cardiomegaly,"(8,16]",0,0,0,0,0
+改用原生筛框,Cardiomegaly,"(16,32]",1,1,1,0,0
+改用原生筛框,Cardiomegaly,>32,827,758,736,41,19
+改用原生筛框,Consolidation,"(4,8]",0,0,0,0,0
+改用原生筛框,Consolidation,"(8,16]",0,0,0,0,0
+改用原生筛框,Consolidation,"(16,32]",2,1,1,0,0
+改用原生筛框,Consolidation,>32,107,65,66,8,9
+改用原生筛框,ILD,"(4,8]",0,0,0,0,0
+改用原生筛框,ILD,"(8,16]",0,0,0,0,0
+改用原生筛框,ILD,"(16,32]",0,0,0,0,0
+改用原生筛框,ILD,>32,180,122,124,15,17
+改用原生筛框,Infiltration,"(4,8]",0,0,0,0,0
+改用原生筛框,Infiltration,"(8,16]",0,0,0,0,0
+改用原生筛框,Infiltration,"(16,32]",5,4,2,2,0
+改用原生筛框,Infiltration,>32,201,125,129,12,16
+改用原生筛框,Lung Opacity,"(4,8]",0,0,0,0,0
+改用原生筛框,Lung Opacity,"(8,16]",12,2,2,0,0
+改用原生筛框,Lung Opacity,"(16,32]",32,14,10,6,2
+改用原生筛框,Lung Opacity,>32,404,240,254,26,40
+改用原生筛框,Nodule/Mass,"(4,8]",51,18,22,0,4
+改用原生筛框,Nodule/Mass,"(8,16]",120,74,75,8,9
+改用原生筛框,Nodule/Mass,"(16,32]",114,61,60,9,8
+改用原生筛框,Nodule/Mass,>32,124,70,74,7,11
+改用原生筛框,Other lesion,"(4,8]",8,3,3,0,0
+改用原生筛框,Other lesion,"(8,16]",36,9,12,0,3
+改用原生筛框,Other lesion,"(16,32]",45,11,10,5,4
+改用原生筛框,Other lesion,>32,312,94,113,14,33
+改用原生筛框,Pleural effusion,"(4,8]",0,0,0,0,0
+改用原生筛框,Pleural effusion,"(8,16]",7,1,1,0,0
+改用原生筛框,Pleural effusion,"(16,32]",97,72,76,5,9
+改用原生筛框,Pleural effusion,>32,339,291,292,16,17
+改用原生筛框,Pleural thickening,"(4,8]",4,0,0,0,0
+改用原生筛框,Pleural thickening,"(8,16]",109,42,43,8,9
+改用原生筛框,Pleural thickening,"(16,32]",356,229,225,23,19
+改用原生筛框,Pleural thickening,>32,406,268,258,36,26
+改用原生筛框,Pneumothorax,"(4,8]",0,0,0,0,0
+改用原生筛框,Pneumothorax,"(8,16]",0,0,0,0,0
+改用原生筛框,Pneumothorax,"(16,32]",4,0,2,0,2
+改用原生筛框,Pneumothorax,>32,37,19,15,5,1
+改用原生筛框,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+改用原生筛框,Pulmonary fibrosis,"(8,16]",41,16,17,2,3
+改用原生筛框,Pulmonary fibrosis,"(16,32]",175,97,94,18,15
+改用原生筛框,Pulmonary fibrosis,>32,560,368,375,35,42
+scale 0.6,Aortic enlargement,"(4,8]",0,0,0,0,0
+scale 0.6,Aortic enlargement,"(8,16]",0,0,0,0,0
+scale 0.6,Aortic enlargement,"(16,32]",0,0,0,0,0
+scale 0.6,Aortic enlargement,>32,1086,993,992,44,43
+scale 0.6,Atelectasis,"(4,8]",0,0,0,0,0
+scale 0.6,Atelectasis,"(8,16]",0,0,0,0,0
+scale 0.6,Atelectasis,"(16,32]",1,0,0,0,0
+scale 0.6,Atelectasis,>32,53,18,22,3,7
+scale 0.6,Calcification,"(4,8]",2,0,0,0,0
+scale 0.6,Calcification,"(8,16]",34,14,18,3,7
+scale 0.6,Calcification,"(16,32]",54,27,25,7,5
+scale 0.6,Calcification,>32,103,52,44,13,5
+scale 0.6,Cardiomegaly,"(4,8]",0,0,0,0,0
+scale 0.6,Cardiomegaly,"(8,16]",0,0,0,0,0
+scale 0.6,Cardiomegaly,"(16,32]",1,1,0,1,0
+scale 0.6,Cardiomegaly,>32,827,758,751,44,37
+scale 0.6,Consolidation,"(4,8]",0,0,0,0,0
+scale 0.6,Consolidation,"(8,16]",0,0,0,0,0
+scale 0.6,Consolidation,"(16,32]",2,1,0,1,0
+scale 0.6,Consolidation,>32,107,65,65,11,11
+scale 0.6,ILD,"(4,8]",0,0,0,0,0
+scale 0.6,ILD,"(8,16]",0,0,0,0,0
+scale 0.6,ILD,"(16,32]",0,0,0,0,0
+scale 0.6,ILD,>32,180,122,130,6,14
+scale 0.6,Infiltration,"(4,8]",0,0,0,0,0
+scale 0.6,Infiltration,"(8,16]",0,0,0,0,0
+scale 0.6,Infiltration,"(16,32]",5,4,2,2,0
+scale 0.6,Infiltration,>32,201,125,116,24,15
+scale 0.6,Lung Opacity,"(4,8]",0,0,0,0,0
+scale 0.6,Lung Opacity,"(8,16]",12,2,5,0,3
+scale 0.6,Lung Opacity,"(16,32]",32,14,13,5,4
+scale 0.6,Lung Opacity,>32,404,240,252,32,44
+scale 0.6,Nodule/Mass,"(4,8]",51,18,24,2,8
+scale 0.6,Nodule/Mass,"(8,16]",120,74,73,12,11
+scale 0.6,Nodule/Mass,"(16,32]",114,61,58,10,7
+scale 0.6,Nodule/Mass,>32,124,70,69,10,9
+scale 0.6,Other lesion,"(4,8]",8,3,2,1,0
+scale 0.6,Other lesion,"(8,16]",36,9,10,2,3
+scale 0.6,Other lesion,"(16,32]",45,11,11,3,3
+scale 0.6,Other lesion,>32,312,94,98,19,23
+scale 0.6,Pleural effusion,"(4,8]",0,0,0,0,0
+scale 0.6,Pleural effusion,"(8,16]",7,1,3,0,2
+scale 0.6,Pleural effusion,"(16,32]",97,72,77,4,9
+scale 0.6,Pleural effusion,>32,339,291,292,20,21
+scale 0.6,Pleural thickening,"(4,8]",4,0,0,0,0
+scale 0.6,Pleural thickening,"(8,16]",109,42,52,5,15
+scale 0.6,Pleural thickening,"(16,32]",356,229,233,24,28
+scale 0.6,Pleural thickening,>32,406,268,254,38,24
+scale 0.6,Pneumothorax,"(4,8]",0,0,0,0,0
+scale 0.6,Pneumothorax,"(8,16]",0,0,0,0,0
+scale 0.6,Pneumothorax,"(16,32]",4,0,0,0,0
+scale 0.6,Pneumothorax,>32,37,19,16,5,2
+scale 0.6,Pulmonary fibrosis,"(4,8]",5,0,0,0,0
+scale 0.6,Pulmonary fibrosis,"(8,16]",41,16,19,1,4
+scale 0.6,Pulmonary fibrosis,"(16,32]",175,97,94,16,13
+scale 0.6,Pulmonary fibrosis,>32,560,368,363,53,48

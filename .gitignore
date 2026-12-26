@@ -1,61 +1,45 @@
-# Local environments, tools, credentials and caches (at any depth).
+# Local environments, credentials and caches
 .venv*/
+.cache/
+.config/
+.tmp/
 .tools/
 .kaggle/
 .secrets/
-.cache/
-.config/
-.runtime/
-.runtime-system/
-__pycache__/
-*.py[cod]
 .env
 .env.*
-!.env.example
-/swanlab_api_key.md
-/docs/feishu-task-source.json
-*.pem
 *.key
+*.pem
+kaggle.json
+swanlab_api_key.md
+access_token
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.swp
 
-# Rebuild data and outputs locally. Only source and reproducibility hashes ship.
+# Local datasets, checkpoints and logs
 /data/
-prepared/
-weights/
-runs/
-logs/
+/final_submission/
+/outputs/
 *.pt
 *.pth
 *.ckpt
 *.onnx
-*.engine
 *.safetensors
 *.zip
+*.log
 *.part
-*.pid
-.DS_Store
 
-# Temporary files and editor / test caches.
-tmp/
-temp/
-.tmp/
-*.tmp
-*.temp
-*.swp
-*.swo
-*~
-.pytest_cache/
-.ruff_cache/
-
-# Local teaching materials and machine-specific historical plan.
-/docs/tutorials/
-/docs/eight-gpu-plan.md
-
-# Local experiment evidence and frozen runtime bundles.
-/experiments/
-
-# Credential files are local even when copied outside their usual directory.
-kaggle.json
-access_token
-swanlab_api_key.md
-
-/outputs/
+# LaTeX build products
+/paper/build/
+/paper/main.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz

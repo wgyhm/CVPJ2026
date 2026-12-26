@@ -1,0 +1,49 @@
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{8.0pt}
+\renewcommand{\arraystretch}{0.90}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Validation $\mathrm{mAP}_{15}$} & \multicolumn{3}{c}{Private score} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Configuration & Seed & Epoch & G.5 & RAC & $\Delta$ & G.5 & RAC & $\Delta$ \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Matched detectors, full processing}} \\
+DASF-Net & 42 & 116 & .38675 & .39958 & $+.01283$ & .485 & .497 & $+.012$ \\ 
+YOLO26l & 42 & 125 & .38274 & .39516 & $+.01242$ & .473 & .496 & $+.023$ \\ 
+DASF-Net & 43 & 123 & .37846 & .39386 & $+.01540$ & .471 & .481 & $+.010$ \\ 
+YOLO26l & 43 & 127 & .39016 & .40531 & $+.01516$ & .453 & .462 & $+.009$ \\ 
+DASF-Net & 44 & 113 & .38104 & .39712 & $+.01608$ & .466 & .477 & $+.011$ \\ 
+YOLO26l & 44 & 122 & .38662 & .40155 & $+.01493$ & .459 & .467 & $+.008$ \\ 
+\midrule
+\multicolumn{9}{@{}l}{\textit{Architecture and basic inputs}} \\
+w/o P2 & 42 & 102 & .37996 & .39143 & $+.01147$ & .457 & .470 & $+.013$ \\ 
+w/o ASFF & 42 & 121 & .37954 & .39219 & $+.01265$ & .473 & .484 & $+.011$ \\ 
+DASF-Net, basic & 42 & 8 & .25773 & .26975 & $+.01201$ & .334 & .350 & $+.016$ \\ 
+YOLO26l, basic & 42 & 10 & .25692 & .26868 & $+.01176$ & .329 & .342 & $+.013$ \\ 
+\midrule
+\multicolumn{9}{@{}l}{\textit{Data processing}} \\
+Native box filter & 42 & 107 & .39026 & .40268 & $+.01242$ & .456 & .474 & $+.018$ \\ 
+Scale 0.6 & 42 & 115 & .38041 & .39575 & $+.01533$ & .467 & .476 & $+.009$ \\ 
+w/o random augmentation & 42 & 10 & .24751 & .25949 & $+.01199$ & .314 & .324 & $+.010$ \\ 
+w/o Mosaic & 42 & 142 & .37711 & .39247 & $+.01536$ & .448 & .456 & $+.008$ \\ 
+w/o brightness and flip & 42 & 86 & .35505 & .36983 & $+.01478$ & .443 & .460 & $+.017$ \\ 
+w/o geometry and MixUp & 42 & 35 & .32123 & .33444 & $+.01322$ & .406 & .425 & $+.019$ \\ 
+w/o horizontal flip & 42 & 90 & .36394 & .37481 & $+.01087$ & .453 & .461 & $+.008$ \\ 
+w/o scale and translation & 42 & 60 & .35042 & .36457 & $+.01416$ & .437 & .447 & $+.010$ \\ 
+Mosaic 0.3 & 42 & 109 & .38213 & .39756 & $+.01543$ & .461 & .474 & $+.013$ \\ 
+Mosaic 0.6 & 42 & 138 & .38667 & .39950 & $+.01283$ & .461 & .473 & $+.012$ \\ 
+\midrule
+\multicolumn{9}{@{}l}{\textit{Initialization with five warmup epochs}} \\
+COCO & 42 & 92 & .38768 & .39876 & $+.01108$ & .462 & .473 & $+.011$ \\ 
+Scratch & 42 & 128 & .37696 & .39446 & $+.01749$ & .473 & .485 & $+.012$ \\ 
+\midrule
+\multicolumn{9}{@{}l}{\textit{Backbone scale and training data}} \\
+S backbone, 100\% & 42 & 138 & .38285 & .39814 & $+.01529$ & .460 & .469 & $+.009$ \\ 
+S backbone, 30\% & 42 & 131 & .28020 & .29271 & $+.01251$ & .366 & .373 & $+.007$ \\ 
+L backbone, 30\% & 42 & 147 & .29556 & .30765 & $+.01209$ & .364 & .380 & $+.016$ \\ 
+\midrule
+\multicolumn{3}{@{}l}{Mean across 25 configurations} & .35432 & .36790 & $+.01358$ & .4348 & .4470 & $+.01220$ \\
+\bottomrule
+\end{tabular}
+\endgroup

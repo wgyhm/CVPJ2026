@@ -1,0 +1,392 @@
+% Named course manuscript, CVPR 2027 author kit.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{tabularx,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{placeins}
+\usepackage{float}
+\DeclareCaptionType{algorithm}[Algorithm][Algorithms]
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2027}
+\newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\second}[1]{\underline{#1}}
+\newcommand{\val}{\ensuremath{\mathrm{mAP}_{15}}}
+\hyphenpenalty=3000
+\exhyphenpenalty=1000
+\emergencystretch=1em
+\title{DASF-Net and RAC-Soft-NMS: Candidate Coverage and Ranking for Multi-Reader Chest X-Ray Detection}
+\author{Yuqian Zheng \qquad Zhenyi Liu \qquad Jiaxi Li\\
+AMIA Challenge 2026}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{7pt plus 2pt minus 2pt}
+\begin{document}
+\maketitle
+\begin{abstract}
+Independent radiologist annotations often overlap, challenging multi-scale coverage and the ranking of distinct matches. Our Detail-Aware Scale Fusion Network (DASF-Net) combines residual multi-scale fusion and a high-resolution detection branch. Radiograph-aware augmentation accounts for directional anatomy, lesion scale, and cumulative visibility loss. RAC-Soft-NMS reranks predictions using spatial support and class-specific cross-reader overlap without training. On a 15,000-image VinDr-CXR challenge subset, the full pipeline achieves a validation \val{} of 0.39958 and a private leaderboard score of 0.497 at seed 42. Across three matched seeds, DASF-Net covers more large annotations than YOLO26l but achieves lower mean validation \val{}. With the candidate set fixed, RAC-Soft-NMS improves average precision without changing annotation coverage. Spatial support accounts for most of this gain.
+\end{abstract}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/F01.pdf}
+\caption{Dataset characteristics. Radiographs illustrate independent, potentially overlapping reader annotations. Each heatmap is normalized within its category. Percentages indicate the proportion of training boxes centered in the right half of the image.}
+\label{fig:data}
+\end{figure*}
+
+\section{Introduction}
+Chest radiographs contain findings ranging from tiny calcifications to diffuse opacities. Independent radiologists may draw overlapping boxes around the same abnormal region, and evaluation retains each annotation~\cite{nguyen2022,hryniewska2023}. Overlapping predictions can both earn credit by matching distinct annotations; subsequent matches to an already matched annotation count as false positives.
+
+Greater annotation coverage need not yield higher average precision (AP), since AP depends on the rank of distinct matches. Suppressing overlapping boxes may remove valid matches.
+
+DASF-Net extends YOLO26l~\cite{ultralytics2026} with residual scale fusion at stride 8 and a stride-4 detail branch. We ablate both modules under a shared training recipe.
+
+RAC-Soft-NMS extends Gaussian Soft-NMS with neighboring-box support and class-dependent overlap patterns estimated from training annotations. It retains all selected boxes and changes their scores, allowing ranking to be evaluated independently of localization.
+
+Our contributions are threefold:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item A four-scale detector linking residual ASFF to a shallow-detail branch, evaluated through size-stratified coverage and normal-image false positives.
+\item A radiograph-aware augmentation strategy guided by anatomical spatial priors and lesion scales, with cumulative visibility filtering to limit supervision from severely clipped boxes.
+\item A training-free ranking algorithm combining spatial support with an empirical cross-reader overlap prior; fixed-candidate ablations separate the two terms from Gaussian suppression.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Multi-scale detection.}
+FPN fuses spatial and semantic information via lateral connections~\cite{lin2017}; ASFF learns spatially adaptive weights across scales~\cite{liu2019}. YOLO26 jointly trains one-to-many and one-to-one prediction paths~\cite{ultralytics2026}; RT-DETR uses a hybrid encoder and query-based decoding~\cite{zhao2024}. Our residual ASFF refines P3 and feeds a stride-4 branch.
+
+\paragraph{Multi-reader detection and ranking.}
+VinDr-CXR facilitates research on disease imbalance and inter-reader variability~\cite{nguyen2022,hryniewska2023}. Hard NMS suppresses overlapping detections; Gaussian Soft-NMS~\cite{bodla2017} instead decays scores as a function of overlap. The same overlap can carry different meanings in multi-reader detection: it may indicate redundant hypotheses or distinct annotations. RAC extends Gaussian ranking using neighboring box support and class-specific reader overlap statistics. Mosaic and MixUp increase input diversity~\cite{bochkovskiy2020,zhang2018}; for radiographs, we additionally consider how consecutive geometric transformations affect annotation visibility.
+
+
+
+
+
+\section{Dataset and Task}
+\label{sec:data}
+\paragraph{Multi-reader challenge split.}
+The competition uses a 15,000-image subset of VinDr-CXR. We partitioned the 8,573 labeled radiographs into 6,858 training and 1,715 validation images using iterative multi-label stratification. A further 6,427 images form the competition test set. The training partition contains 4,142 normal and 2,716 abnormal images with 24,346 abnormality annotations across 14 categories. The evaluation includes a fifteenth No finding category. Different readers may place overlapping boxes around the same finding: among 682 abnormal validation images, 531 (77.9\%) contain same-class boxes drawn by different readers with IoU greater than 0.70.
+
+\paragraph{Spatial and scale distributions.}
+As shown in Fig.~\ref{fig:data}, 96.18\% of cardiomegaly and 95.75\% of aortic enlargement training-box centers lie in the image's right half, compared with 49.03\% for ILD and 45.33\% for nodule/mass. Horizontal flipping changes these directional priors. For a box of width $w$ and height $h$ in an image of width $W$ and height $H$, we define the equivalent short side at the 640-pixel input resolution as
+\begin{equation}
+d=\min(640w/W,640h/H).
+\label{eq:scale}
+\end{equation}
+There are 70, 359, 886, and 4,739 validation annotations in the intervals $(4,8]$, $(8,16]$, $(16,32]$, and $>32$ pixels. Thus, 429 of 6,054 abnormality annotations (7.09\%) are small ($d\leq16$); 5,625 are larger. Improvements limited to tiny findings must be interpreted in the context of this imbalance.
+
+\paragraph{Evaluation.}
+Within a class, predictions are processed in descending confidence order. Each is assigned to the annotation with highest IoU in the same image and class. A prediction is a first hit (true positive) if IoU $>0.4$ and that annotation has not been matched previously; a repeated match is a duplicate false positive. Other unmatched predictions are other false positives. We use the VOC 2010 interpolated precision-envelope AP~\cite{everingham2010}:
+\begin{equation}
+\mathrm{mAP}_{15}=\frac1{15}\sum_{c=1}^{15}\int_0^1
+\max_{\tilde r\ge r}P_c(\tilde r)\,\mathrm{d}r ,
+\end{equation}
+where $P_c(r)$ denotes class precision at recall $r$. Val denotes validation \val{} and Private the competition private leaderboard score.
+
+\emph{Coverage} is the fraction of distinct annotations matched by the entire retained candidate set. It is invariant to reranking when coordinates, classes, and candidate membership stay fixed. The normal-image false-positive rate (NFPR) is the proportion of 1,033 normal validation radiographs with at least one abnormality prediction. To diagnose ranking, we take the top $N_c$ predictions in each abnormality class, where $N_c$ is its annotation count, totaling 6,054 predictions. AP uses the entire retained set.
+
+For fixed checkpoint comparisons, we resample the 1,715 validation radiographs with replacement 1,000 times, recomputing the paired Val difference on each shared sample. We report percentile 95\% intervals. Image-level resampling preserves the dependence among annotations of a radiograph.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/F02.pdf}
+\caption{DASF-Net architecture. Residual ASFF refines P3 at stride 8 and the detail branch fuses the refined map with shallow C2 at stride 4. P4 and P5 retain the base detector paths. RAC-Soft-NMS operates only on retained detections at inference.}
+\label{fig:arch}
+\end{figure*}
+
+\section{Proposed Method}
+\label{sec:method}
+
+
+\subsection{Architecture Overview}
+Given a $640\times640$ radiograph, YOLO26l produces maps $P_3,P_4,P_5$ at strides 8, 16, and 32. Deeper maps offer greater context for extended findings but sample fine boundaries more coarsely. We therefore enrich $P_3$ with adaptive cross-scale information and reuse the refined representation in an additional stride-4 branch that has access to shallow feature $C_2$ (Fig.~\ref{fig:arch}). The base one-to-many and one-to-one training design is preserved, with one-to-one predictions at inference.
+
+\subsection{Residual Adaptive Spatial Feature Fusion}
+\label{sec:asff}
+To adapt the scale contribution per location, we align three neck features at the $80\times80$ resolution of $P_3$. For $k\in\{3,4,5\}$, $f_k$ is a $1\times1$ convolution with group normalization (GN) and SiLU, and $\mathcal U_s$ denotes upsampling by factor $s$:
+\begin{equation}
+X_3=f_3(P_3),\quad X_4=\mathcal U_2 f_4(P_4),\quad
+X_5=\mathcal U_4 f_5(P_5).
+\end{equation}
+We concatenate aligned features and project them into three scale logits $a_k(i,j)$. The normalized spatial weights are
+\begin{equation}
+\omega_k(i,j)=\frac{\exp a_k(i,j)}
+{\sum_{l=3}^5\exp a_l(i,j)},\quad
+\sum_{k=3}^5\omega_k(i,j)=1.
+\end{equation}
+Weights are shared across channels at a given location. A depthwise $3\times3$ convolution followed by a $1\times1$ pointwise convolution, GN, and SiLU (denoted by $\phi$) transforms the weighted feature:
+\begin{equation}
+F=\phi\left(\sum_{k=3}^5\omega_k\odot X_k\right),\qquad
+P_3'=P_3+\alpha F .
+\label{eq:asff}
+\end{equation}
+We initialize the residual coefficient $\alpha$ and the scale scorer parameters to zero. Consequently, the scales initially receive equal weights and the module preserves the original $P_3$ representation. The residual design allows contextual updates while preserving the native feature. We examine its association with size-specific coverage and NFPR in Sec.~\ref{sec:archab}.
+
+\subsection{High-Resolution Detail Fusion}
+\label{sec:p2}
+At stride 8, a lesion with a 4--8-pixel equivalent short side occupies approximately 0.5--1 feature-grid intervals. A stride-4 feature doubles the spatial sampling density, but upsampling deep features alone cannot reconstruct details lost earlier. We instead combine the refined semantic map with shallow $C_2$.
+
+Two independent $1\times1$ projections $g_2,g_3$ produce 64 channels each. We upsample the projected $P_3'$ to the $160\times160$ resolution of $C_2$, concatenate, and apply depthwise $3\times3$ and pointwise $1\times1$ convolutions with batch normalization and SiLU ($\psi$):
+\begin{equation}
+P_2=\psi\left([g_2(C_2)\,\Vert\,
+\mathcal U_2(g_3(P_3'))]\right).
+\end{equation}
+The intermediate tensor has 128 channels and the output has 64. Depthwise--pointwise decomposition limits the computation of high-resolution fusion. In the P2-only configuration, the original $P_3$ replaces $P_3'$. The four prediction maps are $P_2,P_3',P_4,P_5$.
+
+The stride-4 branch adds 25,600 spatial locations to the original 8,400, but retains the same 300-candidate cap. Finer sampling may recover details or respond to normal anatomical textures.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/F02d.pdf}
+\caption{RAC score factors. The shaded band marks the middle half of validation spatial support values. Training annotations determine the cross-reader survival curves and the corresponding class-prior multipliers. Dots mark the illustrative overlap $u=0.70$.}
+\label{fig:rac}
+\end{figure*}
+
+\subsection{Radiograph-Aware Data Augmentation}
+\label{sec:aug}
+Both detectors use a shared recipe tailored to chest radiographs. Brightness varies image intensity; horizontal flipping varies spatial cues in asymmetric anatomy (Fig.~\ref{fig:data}). Mosaic, scaling, translation and MixUp diversify appearance and lesion scales. Stronger geometry can reduce reliance on common target sizes but shrink or truncate small findings. We update boxes after geometric transforms and use cumulative visibility filtering to limit degraded supervision.
+
+\paragraph{Cumulative visibility filtering.}
+Sequential clipping can accumulate even if each operation individually retains a large fraction of the incoming box. For example, retaining 70\% of a box during Mosaic and 70\% of the remaining area during subsequent geometry retains only $0.7\times0.7=0.49$ of the original area. Independent 50\% visibility checks would accept both stages. Let $r_t$ denote the retained-area fraction at clipping stage $t$, measured relative to the corresponding box after geometric scaling and before clipping. We keep the cumulative visibility $r=\prod_t r_t$ and require
+\begin{equation}
+r>0.5,\qquad \min(w',h')>2,\qquad
+\frac{\max(w',h')}{\min(w',h')}<20,
+\end{equation}
+where $w',h'$ are final pixel dimensions. The rule avoids supervision from severely clipped remnants without rejecting every border finding. Its effect is evaluated against native filtering with the remaining augmentation fixed.
+
+\subsection{Training-Free RAC-Soft-NMS}
+\label{sec:rac}
+Gaussian Soft-NMS reduces scores according to overlap, $s_i\leftarrow s_i\exp[-\mathrm{IoU}(M,b_i)^2/\sigma]$. However, densely overlapping predictions may be genuine alternatives under independent reader annotations. The same IoU can indicate redundant hypotheses in one class and distinct reader annotations in another. RAC supplements Gaussian scores with contextual support and a class-specific reader prior.
+
+\paragraph{Training-only prior.}
+For each abnormality annotation $a$ of class $c$, let $v_a$ be its maximum IoU with any same-image, same-class annotation from another reader, or zero if none exists. Define the empirical survival functions
+\begin{equation}
+R_c(u)=\frac{1}{|\mathcal A_c|}\sum_{a\in\mathcal A_c}
+\mathbf{1}[v_a>u],\quad
+R_{\rm all}(u)=\frac{\sum_c |\mathcal A_c|R_c(u)}
+{\sum_c |\mathcal A_c|},
+\end{equation}
+where $\mathcal A_c$ contains only training annotations of class $c$. The full-data prior uses 24,346 annotations from 6,858 training images; reduced-data models use only their own training subsets. Reader identity is not needed at inference.
+
+\paragraph{Fixed-order spatial support.}
+For each image, we select the top 300 predictions and retain those with original confidence $>0.017$. We apply Gaussian Soft-NMS once with $\sigma=0.3$ within each image and abnormality class to obtain scores $q_i$, then fix their descending order (ties follow input order). Let $B$ be the same-image and same-class group, $U_{ij}=\mathrm{IoU}(b_i,b_j)$, and $S_i$ the boxes preceding $i$ in this fixed order. We compute
+\begin{equation}
+D_i=\sum_{j\in B,\,j\ne i}U_{ij}^2,\qquad
+u_i=\max(\{0\}\cup\{U_{ij}:j\in S_i\}).
+\end{equation}
+$D_i$ summarizes support from all neighbors, while $u_i$ represents the largest overlap with a preceding candidate. The two factors are
+\begin{equation}
+\begin{aligned}
+C_i&=(1+D_i)^{\alpha_r},\\
+A_i&=\exp\left(\lambda u_i^2[R_{c_i}(u_i)-R_{\rm all}(u_i)]\right),
+\end{aligned}
+\label{eq:rac}
+\end{equation}
+where the second factor compares class-specific and pooled overlap frequency. The square of $u_i$ suppresses the prior adjustment at low overlaps. We compute
+\begin{equation}
+z_i=q_iC_iA_i,\qquad s_i=\frac{z_i}{1+z_i}.
+\label{eq:score}
+\end{equation}
+The monotone mapping keeps scores bounded without changing the ordering induced by $z_i$. All classes, coordinates and initially retained candidates remain unchanged; we do not reapply the confidence threshold. No finding predictions are preserved. We set $\alpha_r=0.75$ and $\lambda=4$. RAC requires no detector retraining or learned reranker; the prior is estimated directly from labeled training data.
+
+
+
+\begin{table*}[t]
+\centering
+\caption{Main results and comparison with baseline detectors. (a) Reference detectors use their original training and inference protocols. Dashes indicate unavailable RAC results. (b) Both detectors use the same training protocol at seed 42 for each data-processing setting. Checkpoints are selected by validation \val{} under Gaussian Soft-NMS ($\sigma=0.5$); RAC-Soft-NMS ($\sigma=0.3$) uses the same predictions. Best and second-best results in each column of panel (b) are bold and underlined.}
+\label{tab:baseline}
+\input{tables/Table-1.tex}
+\end{table*}
+
+\paragraph{Illustrative example.}
+At IoU $0.70$, the cross-reader overlap proportions for cardiomegaly, pleural thickening and pooled annotations are 68.8\%, 10.7\% and 34.7\%. Fig.~\ref{fig:rac} shows the differing class factors. Two boxes with original scores 0.8 and 0.6 yield the second Gaussian score 0.11717. With equal spatial support, its RAC score becomes 0.23564 for cardiomegaly and 0.08988 for pleural thickening. The examples demonstrate the score adjustment at a common overlap. Pairwise IoU computation costs $O(|B|^2)$ per group; no detector forward pass is repeated.
+
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Experimental Protocol}
+The main runs use the split in Sec.~\ref{sec:data}, $640\times640$ inputs and random initialization. We train for 160 epochs in FP32 with MuSGD, an effective batch size of 64 and no warmup. The base learning rate is 0.005 for 100 epochs, followed by cosine decay to 0.0001. Selected detection-head groups use three times the base rate. Full data processing includes random augmentation and cumulative visibility filtering; Basic disables both. Table~\ref{tab:ssettings} in the supplementary material details the complete schedule.
+
+We select each EMA checkpoint by maximum validation \val{} under Gaussian Soft-NMS ($\sigma=0.5$) and apply RAC ($\sigma=0.3$, $\alpha_r=0.75$, $\lambda=4$) to the same predictions without epoch reselection. Matched YOLO26l is the principal baseline; reference COCO-initialized detectors use their original protocols.
+
+\subsection{Matched Baselines and Main Results}
+
+
+\begin{table*}[t]
+\centering
+\caption{Three matched training seeds under identical data processing and RAC. Coverage counts refer to distinct annotations out of 429 small and 5,625 larger annotations; normal FP counts refer to 1,033 normal images. Arrows show YOLO26l $\rightarrow$ DASF-Net. Means and sample SDs summarize the three matched seed runs.}
+\label{tab:seeds}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Val $\uparrow$} & \multicolumn{3}{c}{Private $\uparrow$} & \multicolumn{3}{c}{Coverage and normal FP}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Seed & YOLO26l & DASF-Net & YOLO26l & DASF-Net & $\Delta$ & Small & Large & Normal FP\\
+\midrule
+42 & \second{.39516} & \best{.39958} & \second{.496} & \best{.497} & $+.001$ & $179\to179$ & $3936\to4000$ & $94\to85$\\
+43 & \best{.40531} & \second{.39386} & \second{.462} & \best{.481} & $+.019$ & $171\to192$ & $3953\to3960$ & $78\to81$\\
+44 & \best{.40155} & \second{.39712} & \second{.467} & \best{.477} & $+.010$ & $175\to189$ & $3964\to4052$ & $98\to96$\\
+\midrule
+Mean & \best{.40067} & \second{.39685} & \second{.4750} & \best{.4850} & $+.0100$ & -- & -- & --\\
+SD & .00513 & .00287 & .0184 & .0106 & .0090 & -- & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:baseline} reports historical results in panel (a) and matched comparisons in panel (b). With full processing at seed 42, DASF-Net outperforms YOLO26l on Private under Gaussian Soft-NMS (0.485 vs. 0.473). With RAC, the scores rise to 0.497 and 0.496, respectively. The gap narrows from 0.012 to 0.001 because YOLO26l gains more from the change in inference.
+
+Under RAC, switching from Basic to Full increases Private by 0.154 for YOLO26l and 0.147 for DASF-Net. We therefore hold data processing fixed in architectural comparisons. Table~\ref{tab:rank} isolates reranking at a fixed Gaussian width.
+
+Table~\ref{tab:seeds} reports the three matched seed pairs. DASF-Net covers 64, 7 and 88 additional large annotations, respectively, and at least as many small annotations (0, 21 and 14 more). Normal-image false positives decrease in two pairs but increase in one. Despite the coverage gains, Val is lower for two of the three seeds. The mean Val difference is $-0.00382$, whereas the mean Private difference is $+0.0100$ (2.11\% relative). All three Private differences are positive. The additional coverage did not consistently move true positives earlier in the validation ranking.
+
+\subsection{Architecture Ablations}
+\label{sec:archab}
+\begin{table}[t]
+\centering
+\caption{Four architecture configurations at seed 42 using full processing and RAC. Small/large are matched annotations ($d\le16$/$d>16$); NFPR is normal-image false-positive rate.}
+\label{tab:arch}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Small & Large & NFPR $\downarrow$ & Val $\uparrow$ & Priv. $\uparrow$\\
+\midrule
+YOLO26l & 179 & 3936 & 9.10\% & \second{.39516} & \second{.496}\\
++ ASFF & \second{183} & \second{3970} & 11.42\% & .39143 & .470\\
++ P2 & \best{190} & 3929 & \best{7.65\%} & .39219 & .484\\
+DASF-Net & 179 & \best{4000} & \second{8.23\%} & \best{.39958} & \best{.497}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Context and coverage.}
+Table~\ref{tab:arch} directly compares the four feature configurations. Adding ASFF to YOLO26l gains 34 large matches but raises NFPR from 9.10\% to 11.42\%. Adding ASFF to the P2-only model gains 71 large matches and increases NFPR by 0.58 percentage points. Among the 71 additional large matches, 52 occur in the $d>32$ group (supplementary material). Gains on larger pleural and fibrotic annotations are consistent with the use of broader spatial context.
+
+\paragraph{High-resolution features, coverage and false positives.}
+Adding P2 to the unmodified detector reduces normal-image false positives from 94 to 79, and adding P2 with ASFF present reduces them from 118 to 85 (approximately 28\% relative). Shallow detail may help distinguish abnormalities from normal anatomy. The small-box responses differ: 179 to 190 without ASFF and 183 to 179 with ASFF. With ASFF in place, P2 recovers six net small nodule/mass matches (86 to 92), while small pleural thickening and fibrosis lose four and five, respectively. It restores 36 small matches but loses 40. P2 lowers normal-image false positives in both contrasts, whereas its small-target effect depends on configuration.
+
+\paragraph{Complementarity.}
+At seed 42, the P2-only branch has the highest small-box coverage and lowest NFPR among the four configurations, while the combined detector has the most large matches. Full and native YOLO26l both cover 179 small boxes, of which 141 are shared; each has 38 exclusive matches. Full improves large coverage from 69.97\% to 71.11\%, lowers NFPR by 0.87 percentage points, and improves Val by 0.00442 and Private by 0.001. The two feature paths show complementary effects: P2 consistently lowers NFPR in these contrasts, while the combined model maximizes large-box coverage. Their mechanism and stability require cautious interpretation (Sec.~\ref{sec:limits}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/F07.pdf}
+\caption{Ranking and paired effects at epoch 116. Left: the top $N_c$ predictions per abnormality class total 6,054. Right: Val differences in percentage points and 95\% intervals from 1,000 paired image resamples. G denotes Gaussian Soft-NMS; single terms use $\sigma=0.3$.}
+\label{fig:rank}
+\end{figure*}
+
+\subsection{Data-Processing Ablations}
+\begin{table}[t]
+\centering
+\caption{Data-processing ablations at fixed DASF-Net architecture and RAC. $\Delta$ is the Private difference from Full. Basic disables cumulative filtering; removing random augmentation alone retains the filter.}
+\label{tab:aug}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Configuration & Val $\uparrow$ & Private $\uparrow$ & $\Delta$\\
+\midrule
+Full pipeline & \second{.39958} & \best{.497} & .000\\
+Basic input & .26975 & .350 & $-.147$\\
+w/o random augmentation & .25949 & .324 & $-.173$\\
+w/o Mosaic & .39247 & .456 & $-.041$\\
+w/o horizontal flip & .37481 & .461 & $-.036$\\
+w/o brightness and flip & .36983 & .460 & $-.037$\\
+w/o post-Mosaic geometry & .36457 & .447 & $-.050$\\
+w/o geometry and MixUp & .33444 & .425 & $-.072$\\
+Native box filter & \best{.40268} & \second{.474} & $-.023$\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+\paragraph{Effect of data processing.}
+Full raises Val from 0.26975 to 0.39958 and Private from 0.350 to 0.497 (Table~\ref{tab:aug}). Basic training loss falls after an early validation peak; RAC Val at epoch 160 is 0.13766 for Basic and 0.38544 for Full (supplementary material). These gains reflect augmentation and filtering jointly.
+
+\paragraph{Cumulative filtering.}
+At fixed architecture and otherwise identical augmentation, cumulative rather than native filtering reduces normal radiographs with false positives from 99 to 85 (9.58\% to 8.23\%). Private increases by 0.023, although Val decreases by 0.00310. This supports examining retained evidence after consecutive clipping rather than local visibility alone.
+
+
+\paragraph{Directionality.}
+Removing horizontal flipping lowers Val/Private to 0.37481/0.461. The six spatially skewed classes lose 0.95 AP points on average; the eight near-balanced classes lose 3.51 (supplementary material). Atelectasis improves by 8.38 points and pneumothorax worsens by 6.98. This heterogeneous response motivates class-aware augmentation.
+
+\begin{table}[t]
+\centering
+\caption{Scale augmentation at fixed DASF-Net architecture. Coverage denominators are 429 and 5,625 annotations. Both rows use RAC.}
+\label{tab:scale}
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scale & Val $\uparrow$ & Private $\uparrow$ & Small cov. $\uparrow$ & Large cov. $\uparrow$\\
+\midrule
+0.6 & \second{.39575} & \second{.476} & \best{48.02\%} & \second{70.70\%}\\
+0.8 & \best{.39958} & \best{.497} & \second{41.72\%} & \best{71.11\%}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scale.}
+Scale 0.8 raises Val by 0.00383 and Private by 0.021 and increases large matches from 3,977 to 4,000, but reduces small matches from 206 to 179 (Table~\ref{tab:scale}). Both settings lie on the observed Pareto frontier of the reported metrics. We use scale 0.8 in the final recipe. Compared with scale 0.6, it yields higher validation mAP and greater coverage of large annotations at the cost of lower coverage of small annotations. A wider sweep is needed to characterize this trade-off.
+
+\subsection{RAC-Soft-NMS: Fixed-Candidate Ranking}
+\label{sec:rank}
+\begin{table}[t]
+\centering
+\caption{Post-processing at the same DASF-Net checkpoint (seed 42, epoch 116). Hits count distinct annotations matched by all retained predictions. The final four rows share $\sigma=0.3$. Dashes mean no corresponding Private receipt.}
+\label{tab:rank}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+Ranking & Hits & Val $\uparrow$ & Private $\uparrow$\\
+\midrule
+Raw scores & 4179 & .29039 & --\\
+Hard NMS (0.70) & 3597 & .35519 & --\\
+Linear (0.465) & 4179 & .39165 & --\\
+Gaussian ($\sigma=.5$) & 4179 & .38675 & \second{.485}\\
+\midrule
+Gaussian ($\sigma=.3$) & 4179 & .39079 & .471\\
+\quad+ support only & 4179 & \second{.39904} & --\\
+\quad+ prior only & 4179 & .39092 & --\\
+\quad+ both (RAC) & 4179 & \best{.39958} & \best{.497}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\paragraph{Preserving coverage while reranking.}
+At epoch 116, hard NMS removes 582 covered annotations, reducing coverage from 4,179 to 3,597 (Table~\ref{tab:rank}). Gaussian Soft-NMS and RAC retain all 38,110 abnormality candidates and the same 4,179 distinct matches. With $\sigma=0.3$ fixed, RAC improves Val from 0.39079 to 0.39958 and Private from 0.471 to 0.497. The original $\sigma=0.5$ ranking yields 0.38675/0.485: RAC's Private gain relative to it is 0.012, or 2.47\%. The same-width comparison isolates the joint reranking terms.
+
+\paragraph{First hits versus duplicates.}
+Across the top 6,054 predictions, relative to Gaussian $\sigma=0.3$, RAC increases first hits from 2,801 to 2,848 and duplicate hits from 594 to 873, while other false positives decrease from 2,659 to 2,333 (Fig.~\ref{fig:rank}). Thus, 47 more distinct annotations receive a first hit within the high-ranked group despite more duplicates. High-overlap ($>0.70$ cross-reader IoU) first hits increase from 1,053 to 1,103; other first hits decline from 1,748 to 1,745. Support alone yields the same 1,103 high-overlap hits. Across the six matched checkpoints at fixed $\sigma=0.3$, RAC increases high-overlap first hits by 46--78 and decreases other first hits by 3--27, for net increases of 26--74 (Table~\ref{tab:sperm}).
+
+\paragraph{Component effects.}
+At fixed width, support alone improves Val by 0.00824 (95\% paired interval $[0.00504,0.01198]$), the prior alone by 0.00013, and their combination by 0.00879 ($[0.00569,0.01276]$). Adding the prior on top of support yields only 0.00054 ($[-0.00062,0.00158]$). Most of the validation gain is attributable to support, with weaker evidence for an incremental prior effect. Single-component Private scores remain unavailable.
+
+\paragraph{Transfer across fixed checkpoints.}
+RAC improves both Val and Private relative to the original Gaussian $\sigma=0.5$ ranking for all 25 re-evaluated checkpoints. Mean gains are 0.01358 Val and 0.01220 Private; the Private gains range from 0.007 to 0.023. This comparison jointly changes Gaussian width and reranking. At fixed $\sigma=0.3$, support improves Val in all 25 configurations (mean 0.00951); adding the prior improves 24 (mean 0.00082). The 25 configurations share training data and several training choices, so these comparisons measure consistency across configurations. Supplementary Table~\ref{tab:scheckpoints} reports all 25 comparisons; Table~\ref{tab:sperm} and the accompanying figures report permutation and sensitivity analyses.
+
+\section{Limitations and Discussion}
+\label{sec:limits}
+\paragraph{Uncertainty and attribution.}
+Paired intervals for Full versus Basic and RAC versus raw scores exclude zero, whereas those for P2, ASFF and the full architectural comparison include zero (supplementary material). These intervals capture validation-sample variation for fixed checkpoints. Variation from training and checkpoint selection is outside their scope. Three matched seeds on one split provide limited evidence for comparing Private scores; we therefore report these differences descriptively. DASF-Net's lower mean Val despite higher mean Private warrants further study. The smallest bin contains 70 annotations, limiting estimate precision.
+
+\paragraph{Reranking scope.}
+The support term favors spatially coherent candidates but can also promote duplicates. The empirical reader prior reflects the annotation process of this dataset rather than a universally calibrated probability of disease. Its additional effect is uncertain; class-prior estimation should be checked on other multi-reader datasets. The Gaussian width $\sigma=0.3$ increases Val yet reduces Private relative to $\sigma=0.5$, illustrating the potential divergence between validation and held-out performance. RAC's post-processing time and the architecture's measured latency and FLOPs remain to be evaluated.
+
+\paragraph{Data and clinical scope.}
+Patient identifiers are unavailable, leaving patient-level independence unverified. Independent hospital cohorts with patient-level splits are needed to assess clinical generalization.
+
+\section{Conclusion}
+DASF-Net expands annotation coverage, yielding higher mean Private but lower mean Val than YOLO26l across three matched seeds. Radiograph-aware augmentation and visibility filtering improve performance over basic processing. At a fixed checkpoint, RAC-Soft-NMS improves ranking without changing coverage, reaching Val 0.39958 and Private 0.497 at seed 42. Spatial support accounts for most of the ranking gain; the reader prior needs further validation. Together, these findings separate two aspects of multi-reader detection: which annotations are covered and how early their first matches appear in the ranked predictions.
+
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\input{appendix}
+\end{document}

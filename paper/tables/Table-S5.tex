@@ -1,0 +1,21 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{6.0pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Class-prior permutation} & \multicolumn{5}{c}{RAC minus Gaussian ($\sigma=0.3$)} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-11}
+Detector & Seed & Support & RAC & Shuffled & $\geq$ RAC & High & Other & First & Dup. & Other FP \\
+\midrule
+DASF-Net & 42 & .39904 & .39958 & .39859 & 54 & $+50$ & $-3$ & $+47$ & $+279$ & $-326$ \\ 
+YOLO26l & 42 & .39440 & .39516 & .39390 & 4 & $+60$ & $-20$ & $+40$ & $+245$ & $-285$ \\ 
+\addlinespace[2pt]
+DASF-Net & 43 & .39297 & .39386 & .39271 & 6 & $+60$ & $-27$ & $+33$ & $+271$ & $-304$ \\ 
+YOLO26l & 43 & .40531 & .40531 & .40464 & 106 & $+46$ & $-20$ & $+26$ & $+245$ & $-271$ \\ 
+\addlinespace[2pt]
+DASF-Net & 44 & .39590 & .39712 & .39560 & 9 & $+78$ & $-4$ & $+74$ & $+235$ & $-309$ \\ 
+YOLO26l & 44 & .40058 & .40155 & .39982 & 0 & $+46$ & $-12$ & $+34$ & $+246$ & $-280$ \\ 
+\bottomrule
+\end{tabular}
+\endgroup

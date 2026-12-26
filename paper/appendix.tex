@@ -1,0 +1,74 @@
+% The full-width blocks below accommodate wide, readable figures and tables.
+% Expository paragraphs retain the two-column CVPR measure.
+\clearpage
+\onecolumn
+\appendix
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\raggedbottom
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{1em}
+\captionsetup{font=small,skip=3pt,hypcap=false}
+\newlength{\suppcol}
+\setlength{\suppcol}{\dimexpr(\textwidth-\columnsep)/2\relax}
+\newcommand{\sfigure}[4]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#1]{figures/#2.pdf}\captionof{figure}{#3}\label{#4}
+  \end{minipage}\par\smallskip}
+\newcommand{\stable}[3]{%
+  \par\noindent\begin{minipage}{\linewidth}\centering
+  \captionof{table}{#2}\label{#3}\input{tables/#1.tex}
+  \end{minipage}\par\smallskip}
+\newcommand{\scols}[2]{\noindent\begin{minipage}[t]{\suppcol}\vspace{0pt}#1\end{minipage}\hfill\begin{minipage}[t]{\suppcol}\vspace{0pt}#2\end{minipage}\par\smallskip}
+\newcommand{\ssection}[1]{\section{#1}\vspace{-2pt}}
+
+% Page 9
+\begin{center}
+{\Large\bfseries Supplementary Material}
+\end{center}
+\ssection{Training and Inference Settings}
+\stable{Table-S1}{Training and inference settings for the full pipeline. The matched detectors use the same schedule. The main comparison uses seed 42, with seeds 43 and 44 for the paired replication runs.}{tab:ssettings}
+\scols{Selected detection-head parameter groups use three times the base learning rate. Brightness and flipping are sampled independently per source image.}{RAC uses training-only overlap priors and a fixed Gaussian order (Algorithm~\ref{alg:rac}).}
+\noindent\begin{minipage}{\textwidth}
+\centering
+\captionof{algorithm}{RAC-Soft-NMS for a fixed candidate set. The overlap priors use only training annotations. Reranking changes scores while preserving box coordinates and class labels.}\label{alg:rac}
+\input{tables/Algorithm-S1.tex}
+\end{minipage}
+
+% Page 10
+\clearpage
+\ssection{Backbone Scale, Training Data, and Initialization}
+\scols{\stable{Table-S2}{Backbone scale and training set size at seed 42. Both backbones use the L neck and detection heads. All rows use RAC and a 160-epoch schedule.}{tab:sbackbone}
+Increasing the training set from 2,057 to 6,858 images raises Val by 0.10543 (S) and 0.09193 (L).}
+{\paragraph{Initialization.} With five warmup epochs in both runs, COCO initialization yields higher validation \val{} than random initialization (0.39876 vs. 0.39446) but a lower private score (0.473 vs. 0.485). The main DASF-Net model in Table~\ref{tab:baseline} uses random initialization without warmup.\par The number of optimization steps rises from 5,160 to 17,160 between the two data sizes, so sample size and optimization exposure change jointly.\par
+}
+\sfigure{0.73\textwidth}{Figure-S1}{Changes in matched annotations after restoring P2 or ASFF. Each cell shows the full model minus the corresponding ablation at seed 42. Colors saturate at $\pm12$. The bottom row sums all 14 abnormality classes.}{fig:sheat}
+\ssection{Training Curves and Augmentation Analysis}
+\sfigure{0.91\textwidth}{Figure-S2}{Training objective and validation trajectories. Thin lines show individual epochs and thick lines show trailing five-epoch means. The validation curves use Gaussian Soft-NMS ($\sigma=0.5$). Diamonds mark RAC results at the selected and final epochs.}{fig:scurves}
+
+% Page 11
+\clearpage
+\scols{\sfigure{0.77\linewidth}{Figure-S3}{Change in class AP after removing horizontal flipping, in percentage points. Both runs use RAC. For skewed classes, the share of training boxes centered in the right half of the image differs from 0.5 by more than 0.10. Group means are unweighted.}{fig:sflip}}
+{\stable{Table-S3}{Visibility thresholds in the preliminary YOLO26s experiment with 2,057 training images, 200 epochs and no RAC. The retained area fraction is $r$. Edge annotations lie within 5\% of an image boundary.}{tab:svisibility}
+Stricter retention ($r>0.5$ rather than $r>0.1$) increases Val from 0.23089 to 0.23452 while reducing edge matches from 131 to 120. This trade-off motivates evaluating cumulative visibility separately in the main matched pipeline. Figure~\ref{fig:sflip} shows the class-dependent effects of horizontal flipping.}
+\vspace{-3pt}\ssection{Fixed-Checkpoint Evaluation and Ranking}
+\stable{Table-S4}{Fixed-checkpoint comparison of Gaussian Soft-NMS and RAC-Soft-NMS across 25 training configurations. G.5 denotes Gaussian Soft-NMS ($\sigma=0.5$). RAC uses $\sigma=0.3$ at the same epoch. Each $\Delta$ is RAC minus G.5, calculated before rounding. Unless specified, variants use the full DASF-Net configuration.}{tab:scheckpoints}
+
+% Page 12
+\clearpage
+\sfigure{0.94\textwidth}{Figure-S4}{One-factor sensitivity on validation at epoch 116. Open diamonds mark the submitted parameters. Vertical scales differ across panels. The sweep followed submission and did not change the test configuration.}{fig:ssensitivity}
+\sfigure{0.78\textwidth}{Figure-S5}{RAC minus Gaussian Soft-NMS ($\sigma=0.5$) for the 25 checkpoints in Table~\ref{tab:scheckpoints}. Both panels follow the same descending order of private score gain. Red highlights DASF-Net with full processing at seed 42. Dashed lines mark means.}{fig:sdelta}
+\sfigure{0.81\textwidth}{Figure-S6}{Validation differences at fixed seed-42 checkpoints. Intervals span the 2.5th to 97.5th percentiles of 1,000 paired image resamples. They capture validation sampling uncertainty only.}{fig:sintervals}
+
+% Page 13
+\clearpage
+\stable{Table-S5}{Reader-prior permutations and ranking diagnostics. Shuffled: mean Val across 1,000 class-prior permutations; $\geq$ RAC: count matching or exceeding RAC. High/Other: first-hit changes for cross-reader IoU $>0.70$/$\leq0.70$. Dup./Other FP: changes in duplicate/other false positives.}{tab:sperm}
+\scols{In Table~\ref{tab:scheckpoints}, mean gains are 0.01358 Val and 0.01220 Private, including the width change. Shared data limit independence.}{For DASF-Net at seed 42, 54 of 1,000 shuffled assignments match or exceed RAC. The paired 95\% interval for adding the prior includes zero (Fig.~\ref{fig:sintervals}), leaving its benefit uncertain.}
+\ssection{Qualitative Results on Validation Radiographs}
+\sfigure{0.695\textwidth}{Figure-S7}{Selected validation crops for DASF-Net at seed 42. (a) Reader annotations. (b) Training without random augmentation, with cumulative filtering and RAC. (c) Full training with Gaussian Soft-NMS. (d) Full training with RAC. Panels (c) and (d) share the same candidates and $\sigma=0.3$. Numbers give ranks among the top $N$ predictions for the indicated class across validation, where $N$ is its annotation count. The normal example shows predictions for aortic enlargement.}{fig:squal}
+\noindent Reranking promotes a third distinct cardiomegaly match and, in the last row, a duplicate nodule prediction.

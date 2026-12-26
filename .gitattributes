@@ -4,3 +4,6 @@
 *.md text eol=lf
 *.json text eol=lf
 *.txt text eol=lf
+
+# Preserve the original manuscript data files byte-for-byte.
+/paper/data/*.csv -text

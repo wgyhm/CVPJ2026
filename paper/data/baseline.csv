@@ -1,0 +1,4 @@
+﻿model,initialization,val,private,receipt,csv_sha256_from_receipt,curve
+YOLOv8s,COCO,0.3033037337439174,0.331,59442772,30b6c4508f242134639fe3905bd01694f970f97be71696db7ff1d7312506eff6,https://swanlab.cn/@wgyhm/CVPJ/runs/cvpjyolov8sfull20261204t132327z/chart
+RT-DETR-L,COCO,0.2927133715331857,0.446,59442832,4bed071045b5fad65cf39fa13667863e98901e20bde3c9d44513eb9dbb7c4eec,https://swanlab.cn/@wgyhm/CVPJ/runs/cvpjrtdetr_le10020261206t015850z/chart
+YOLO26s,COCO,0.3210758005587217,0.451,59442826,bc3700fde691d482a608f17a031c13d9d1f446c87a3a9d0eaa00cd01607e6a34,https://swanlab.cn/@wgyhm/CVPJ/runs/cvpjyolo26e10020261206t015850z/chart

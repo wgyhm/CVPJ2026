@@ -1,0 +1,23 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{11pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Original inference} & \multicolumn{2}{c}{RAC-Soft-NMS} \\
+\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Detector & Init. & Data processing & Val $\uparrow$ & Private $\uparrow$ & Val $\uparrow$ & Private $\uparrow$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(a) Reference detectors}} \\
+YOLOv8s & COCO & Original & .30330 & .331 & --- & --- \\ 
+RT-DETR-L & COCO & Original & .29271 & .446 & --- & --- \\ 
+YOLO26s & COCO & Original & .32108 & .451 & --- & --- \\ 
+\midrule
+\multicolumn{7}{@{}l}{\textit{(b) Matched training protocol}} \\
+YOLO26l & Scratch & Basic & .25692 & .329 & .26868 & .342 \\ 
+DASF-Net & Scratch & Basic & .25773 & .334 & .26975 & .350 \\ 
+YOLO26l & Scratch & Full & \underline{.38274} & \underline{.473} & \underline{.39516} & \underline{.496} \\ 
+\textbf{DASF-Net (Ours)} & Scratch & Full & \textbf{.38675} & \textbf{.485} & \textbf{.39958} & \textbf{.497} \\ 
+\bottomrule
+\end{tabular}
+\endgroup

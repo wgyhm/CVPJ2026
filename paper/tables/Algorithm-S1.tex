@@ -1,0 +1,22 @@
+\begingroup
+\normalsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}rl@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{RAC-Soft-NMS} $\quad\sigma=0.3,\quad\alpha_r=0.75,\quad\lambda=4$}\\
+\midrule
+1 & Estimate $R_c$ and $R_{\mathrm{all}}$ from training annotations using Eq.~(8).\\
+2 & For each image, keep the top 300 predictions and discard raw scores $\leq 0.017$.\\
+3 & Preserve \emph{No finding} predictions unchanged.\\
+4 & \textbf{for each} image and abnormality class $c$ with candidate set $B$ \textbf{do}\\
+5 & \quad Compute $q$ using Gaussian Soft-NMS and fix the descending order of $q$ (stable ties).\\
+6 & \quad Set $U_{ij}=\mathrm{IoU}(b_i,b_j)$ for $i\ne j$, $U_{ii}=0$, and $S=\emptyset$.\\
+7 & \quad \textbf{for each} $i$ in the fixed order \textbf{do}\\
+8 & \qquad $D_i\gets\sum_{j\in B}U_{ij}^2,\qquad u_i\gets\max(\{0\}\cup\{U_{ij}:j\in S\})$\\
+9 & \qquad $z_i\gets q_i(1+D_i)^{\alpha_r}\exp\{\lambda u_i^2[R_c(u_i)-R_{\mathrm{all}}(u_i)]\}$\\
+10 & \qquad $s_i\gets z_i/(1+z_i),\qquad S\gets S\cup\{i\}$\\
+11 & \textbf{return} all retained predictions with updated scores, without further filtering.\\
+\bottomrule
+\end{tabular}
+\endgroup

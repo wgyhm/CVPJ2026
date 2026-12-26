@@ -1,0 +1,34 @@
+\begingroup
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Parameter & Setting \\
+\midrule
+Training & Train / validation images & 6,858 / 1,715 \\
+ & Input size / precision & $640\times640$ / FP32 \\
+ & Initialization / seeds & Random / 42, 43, 44 \\
+ & Optimizer / momentum / weight decay & MuSGD / 0.9 / 0.0005 \\
+ & Batch size / accumulation / effective batch & 8 / 8 steps / 64 \\
+ & Epochs / warmup / early stopping & 160 / 0 / disabled \\
+ & Base learning rate, epochs 1--100 & 0.005 \\
+ & Base learning rate, epochs 101--160 & Cosine decay to 0.0001 \\
+ & Selected detection head parameter groups & $3\times$ base learning rate \\
+\midrule
+Augmentation & Horizontal flip / brightness probability & 0.5 each, sampled independently per source \\
+ & Brightness gain & Uniform on $[0.9,1.1]$ \\
+ & Mosaic / MixUp probability & 1.0 throughout training / 0.2 \\
+ & Scale / translation & 0.8 / 0.5 \\
+ & Cumulative retained area / short side / ratio & $>0.5$ / $>2$ px / $<20$ \\
+\midrule
+Inference & Candidate cap / raw confidence & 300 per image / $>0.017$ \\
+ & Checkpoint selection & Best EMA validation $\mathrm{mAP}_{15}$, Gaussian $\sigma=0.5$ \\
+ & RAC parameters $(\sigma,\alpha_r,\lambda)$ & $(0.3,0.75,4)$ \\
+ & Test-time augmentation / second score filter & Both disabled \\
+\midrule
+Evaluation & Matching / AP & IoU $>0.4$ / VOC 2010, 15 classes \\
+ & Paired bootstrap & 1,000 image resamples, 95\% percentile interval \\
+\bottomrule
+\end{tabular}
+\endgroup
