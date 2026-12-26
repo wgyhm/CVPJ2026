@@ -8,13 +8,23 @@ Yuqian Zheng · Zhenyi Liu · Jiaxi Li
 
 Computer Vision Course Project · AMIA Public Challenge 2026
 
-[**Paper**](paper/DASF-Net.pdf) · [**LaTeX**](paper/) · [**Checkpoint**](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/DASF-Net-E1200-e116.pt) · [**Logs**](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) · [**Reproduction guide**](code/README.md) · [**Results**](results/summary_metrics.md)
+[**Final report (PDF)**](paper/DASF-Net.pdf) · [**LaTeX**](paper/) · [**Code**](code/README.md) · [**Checkpoint**](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/DASF-Net-E1200-e116.pt) · [**Training logs**](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) · [**Results**](results/summary_metrics.md)
 
 </div>
 
 Several radiologists can draw overlapping boxes around the same finding. In this challenge, two nearby predictions can match two distinct annotations. Suppressing one too early can cost a valid match.
 
 We study two questions separately. **Which annotations does the detector cover?** And **how early do their first correct matches appear in the ranking?** On a fixed set of 38,110 validation candidates, RAC-Soft-NMS raised mAP₁₅ from **0.39079 to 0.39958** while preserving all 4,179 matched annotations.
+
+## Course submission
+
+| Material | Where to find it |
+|---|---|
+| Code and checkpoint | [Training and inference](code/README.md) · [E1200 configuration](code/configs/E1200.json) · [Epoch 116 EMA weights and checksum](checkpoints/links.md) |
+| Training logs | [Loss and validation curves](paper/figures/Figure-S2.pdf) · [Curve data](paper/data/learning.csv) · [SwanLab run](https://swanlab.cn/@wgyhm/CVPJ/runs/p2964dfaf3c45f1fb2a9b019/chart) · [Offline logs for all 160 epochs](https://github.com/wgyhm/CVPJ2026/releases/download/dasf-e1200-final/logs.zip) |
+| Final report | [DASF-Net and RAC-Soft-NMS](paper/DASF-Net.pdf) includes the main text and references on pages 1–8 and supplementary material on pages 9–13. |
+
+The offline archive includes the per-epoch training and validation metrics (`results.csv`), training settings (`args.yaml` and `resolved.json`), and the original console log. See the [checksums](checkpoints/links.md) to verify the archive and checkpoint.
 
 ## Method
 
